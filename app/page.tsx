@@ -35,6 +35,31 @@ export default function Home() {
   const [menu, setMenu] = useState(false);
   const [opened, setOpened] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
+  const progressBar = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      const root = document.documentElement;
+      const max = root.scrollHeight - root.clientHeight;
+      const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      if (progressBar.current) progressBar.current.style.transform = "scaleX(" + progress + ")";
+    };
+    const schedule = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    };
+    const observer = new ResizeObserver(schedule);
+    observer.observe(document.body);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    update();
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, []);
   const items = catalogo.filter(p => filter === "Todos" || (filter === "Grupos" ? p.grupo : !p.grupo));
   function toggle(name: string) {
     setSelected(old => old.includes(name) ? old.filter(n => n !== name) : [...old,name]);
@@ -78,6 +103,9 @@ export default function Home() {
         details[open] .kp-chevron {transform:rotate(180deg)}
       `}</style>
       <header className="sticky top-0 z-40 border-b border-primary/10 bg-white/95 backdrop-blur-lg">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-50 h-[3px] overflow-hidden bg-primary/10">
+          <div ref={progressBar} data-slot="kp-scroll-progress" className="h-full w-full origin-left scale-x-0 rounded-r-full bg-gradient-to-r from-[#17377e] via-[#1e4db7] to-[#8ea6db] shadow-[0_0_8px_#1e4db780]" />
+        </div>
         <div className={wrap+" flex h-[68px] items-center justify-between gap-2 sm:h-20"}>
           <a href="#inicio" className="font-display text-xl font-bold leading-none tracking-tight text-primary sm:text-3xl">Kpersonagens<span className="mt-1 block font-sans text-[8px] font-semibold tracking-[.18em]">FESTAS E EVENTOS</span></a>
           <nav className="hidden items-center gap-6 text-sm font-semibold lg:flex">{nav.map(([label,href])=><a key={href} href={href} className="hover:text-primary">{label}</a>)}</nav>
