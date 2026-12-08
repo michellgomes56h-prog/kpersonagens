@@ -1,0 +1,93 @@
+"use client";
+
+import Image from "next/image";
+import { useRef } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+
+import type { Personagem } from "@/data/personagens";
+import { cn } from "@/lib/utils";
+
+type Item = Personagem & { disponivel: boolean };
+
+export function CarrosselPersonagens({ itens }: { itens: Item[] }) {
+  const trilho = useRef<HTMLUListElement>(null);
+
+  function rolar(direcao: 1 | -1) {
+    const el = trilho.current;
+    if (!el) return;
+    const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollBy({
+      left: direcao * el.clientWidth * 0.8,
+      behavior: reduzir ? "auto" : "smooth",
+    });
+  }
+
+  return (
+    <div className="relative mt-8 sm:mt-12">
+      <ul
+        ref={trilho}
+        aria-label="Lista de personagens, role para o lado"
+        tabIndex={0}
+        className="sem-barra flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-pl-[var(--borda)] px-[var(--borda)] pb-2 [--borda:1.25rem] sm:gap-5 lg:[--borda:max(1.25rem,calc((100vw-72rem)/2+1.25rem))]"
+      >
+        {itens.map((p) => (
+          <li
+            key={p.arquivo}
+            className="w-[42vw] shrink-0 snap-start sm:w-56 lg:w-60"
+          >
+            <figure>
+              <div className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-secondary">
+                {p.disponivel ? (
+                  <Image
+                    src={`/personagens/${p.arquivo}`}
+                    alt={p.nome}
+                    fill
+                    sizes="(min-width: 1024px) 240px, (min-width: 640px) 224px, 42vw"
+                    loading="lazy"
+                    style={p.grupo ? undefined : { objectPosition: p.posicao }}
+                    className={p.grupo ? "object-contain" : "object-cover"}
+                  />
+                ) : (
+                  <div
+                    role="img"
+                    aria-label={p.nome}
+                    className="flex h-full items-center justify-center p-4 text-center font-display text-lg font-semibold text-foreground"
+                  >
+                    {p.nome}
+                  </div>
+                )}
+              </div>
+              <figcaption
+                className={cn(
+                  "mt-3 text-balance text-center font-display text-base font-semibold leading-snug text-foreground sm:text-lg",
+                )}
+              >
+                {p.nome}
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+        <li aria-hidden="true" className="w-1 shrink-0 sm:hidden" />
+      </ul>
+
+      <div className="mx-auto mt-6 hidden max-w-6xl items-center justify-end gap-3 px-5 sm:flex">
+        <button
+          type="button"
+          onClick={() => rolar(-1)}
+          aria-label="Personagens anteriores"
+          className="grid size-11 place-items-center rounded-full border-2 border-primary text-primary transition-colors hover:bg-secondary"
+        >
+          <ChevronLeft className="size-5" aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          onClick={() => rolar(1)}
+          aria-label="Próximos personagens"
+          className="grid size-11 place-items-center rounded-full bg-primary text-primary-foreground transition-colors hover:bg-primary/90"
+        >
+          <ChevronRight className="size-5" aria-hidden="true" />
+        </button>
+      </div>
+    </div>
+  );
+}
