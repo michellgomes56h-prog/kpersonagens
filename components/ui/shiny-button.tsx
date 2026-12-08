@@ -1,130 +1,25 @@
 "use client";
-
-/*
- * Adaptado do componente "shiny-button" (MIT License) de Hirael.
- * Alterações para a Kpersonagens: virou um link (<a>) que abre o WhatsApp,
- * tamanho reduzido (padding 0.875rem 1.75rem, fonte 1rem), cores derivadas de
- * #1E4DB7 (sem preto nem amarelo) e respeito a prefers-reduced-motion.
- */
-
-import * as React from "react";
-
+// Adaptado do Shiny Button fornecido para a identidade da Kpersonagens.
+import type React from "react";
 import { cn } from "@/lib/utils";
-
-type ShinyButtonProps = React.ComponentProps<"a">;
-
-export function ShinyButton({ className, children, ...props }: ShinyButtonProps) {
-  return (
-    <>
-      <a
-        target="_blank"
-        rel="noopener noreferrer"
-        className={cn("shiny-cta", className)}
-        {...props}
-      >
-        <span className="shiny-cta__texto">{children}</span>
-      </a>
-
-      <style jsx global>{`
-        @property --shiny-angulo {
-          syntax: "<angle>";
-          initial-value: 0deg;
-          inherits: false;
-        }
-
-        .shiny-cta {
-          --azul: #1e4db7;
-          --azul-escuro: #153a8c;
-          --azul-claro: #8ea6db;
-          --azul-brilho: #dce5f7;
-
-          position: relative;
-          isolation: isolate;
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          overflow: hidden;
-          padding: 0.875rem 1.75rem;
-          font-size: 1rem;
-          line-height: 1.25;
-          font-weight: 600;
-          color: #ffffff;
-          text-decoration: none;
-          border: 2px solid transparent;
-          border-radius: 9999px;
-          background:
-            linear-gradient(var(--azul), var(--azul)) padding-box,
-            conic-gradient(
-                from var(--shiny-angulo),
-                var(--azul-escuro) 0%,
-                var(--azul) 25%,
-                var(--azul-claro) 40%,
-                #ffffff 50%,
-                var(--azul-claro) 60%,
-                var(--azul) 75%,
-                var(--azul-escuro) 100%
-              )
-              border-box;
-          animation: shiny-giro 4s linear infinite;
-          transition: transform 200ms ease;
-        }
-
-        /* brilho que atravessa o botão */
-        .shiny-cta::after {
-          content: "";
-          position: absolute;
-          inset: 0;
-          z-index: -1;
-          background: linear-gradient(
-            110deg,
-            transparent 35%,
-            rgba(255, 255, 255, 0.28) 50%,
-            transparent 65%
-          );
-          background-size: 250% 100%;
-          background-position: 120% 0;
-          animation: shiny-brilho 3.2s ease-in-out infinite;
-        }
-
-        .shiny-cta__texto {
-          position: relative;
-        }
-
-        .shiny-cta:hover {
-          transform: translateY(-1px);
-        }
-        .shiny-cta:active {
-          transform: translateY(0);
-        }
-
-        @keyframes shiny-giro {
-          to {
-            --shiny-angulo: 360deg;
-          }
-        }
-        @keyframes shiny-brilho {
-          0% {
-            background-position: 120% 0;
-          }
-          60%,
-          100% {
-            background-position: -40% 0;
-          }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .shiny-cta,
-          .shiny-cta::after {
-            animation: none;
-          }
-          .shiny-cta {
-            transition: none;
-          }
-          .shiny-cta:hover {
-            transform: none;
-          }
-        }
-      `}</style>
-    </>
-  );
+type Shared = { children: React.ReactNode; className?: string; effects?: boolean };
+type Props = Shared & ({href:string;onClick?:never;type?:never}|{href?:never;onClick?:()=>void;type?:"button"|"submit"|"reset"});
+export function ShinyButton({children,className,effects=true,href,onClick,type="button"}: Props) {
+ const classes=cn("shiny-cta",!effects&&"shiny-static",className);
+ const inner=<span className="shiny-content">{children}</span>;
+ return <>{href ? <a href={href} className={classes} target={href.startsWith("https://wa.me/")?"_blank":undefined} rel="noopener noreferrer">{inner}</a> : <button type={type} className={classes} onClick={onClick}>{inner}</button>}
+ <style jsx global>{`
+ @property --kp-gradient-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+ .shiny-cta {position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;min-height:48px;overflow:hidden;cursor:pointer;outline-offset:4px;border:2px solid transparent;border-radius:999px;padding:.8rem 1.25rem;color:#fff;font-size:.875rem;font-weight:700;line-height:1.25;text-decoration:none;background:linear-gradient(#1e4db7,#1e4db7) padding-box,conic-gradient(from var(--kp-gradient-angle),#153a8c 0%,#1e4db7 35%,#b7d0ff 46%,#fff 50%,#b7d0ff 54%,#1e4db7 65%,#153a8c 100%) border-box;box-shadow:0 4px 0 #153a8c;animation:kp-shiny-turn 3s linear infinite;transition:transform .2s ease,box-shadow .2s ease}
+ .shiny-cta::before {content:"";pointer-events:none;position:absolute;inset:2px;border-radius:inherit;background:radial-gradient(circle,#ffffff55 .65px,transparent .8px);background-size:5px 5px;mask-image:linear-gradient(120deg,transparent 10%,#000 50%,transparent 90%);opacity:.15;z-index:-1}
+ .shiny-cta::after {content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(115deg,transparent 38%,#ffffff44 50%,transparent 62%);background-size:250% 100%;background-position:120% 0;animation:kp-shiny-sweep 3s ease-in-out infinite}
+ .shiny-content{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.5rem}
+ .shiny-cta:hover{transform:translateY(-2px);box-shadow:0 6px 0 #153a8c}
+ .shiny-cta:active{transform:translateY(1px);box-shadow:0 2px 0 #153a8c}
+ @keyframes kp-shiny-turn{to{--kp-gradient-angle:360deg}}
+ @keyframes kp-shiny-sweep{0%{background-position:120% 0}65%,100%{background-position:-40% 0}}
+ .shiny-static,.shiny-static::after{animation:none!important}
+ .shiny-static::after{opacity:0}
+ @media(prefers-reduced-motion:reduce){.shiny-cta,.shiny-cta::after{animation:none!important;transition:none!important}.shiny-cta::after{opacity:0}}
+ `}</style></>;
 }
