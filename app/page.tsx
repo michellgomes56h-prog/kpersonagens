@@ -104,7 +104,7 @@ export default function Home() {
       `}</style>
       <header className="sticky top-0 z-40 border-b border-primary/10 bg-white/95 backdrop-blur-lg">
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-50 h-[3px] overflow-hidden bg-primary/10">
-          <div ref={progressBar} data-slot="kp-scroll-progress" className="h-full w-full origin-left scale-x-0 rounded-r-full bg-gradient-to-r from-[#17377e] via-[#1e4db7] to-[#8ea6db] shadow-[0_0_8px_#1e4db780]" />
+          <div ref={progressBar} data-slot="kp-scroll-progress" style={{transform:"scaleX(0)"}} className="h-full w-full origin-left rounded-r-full bg-linear-to-r from-[#17377e] via-[#1e4db7] to-[#8ea6db] shadow-[0_0_8px_#1e4db780]" />
         </div>
         <div className={wrap+" flex h-[68px] items-center justify-between gap-2 sm:h-20"}>
           <a href="#inicio" className="font-display text-xl font-bold leading-none tracking-tight text-primary sm:text-3xl">Kpersonagens<span className="mt-1 block font-sans text-[8px] font-semibold tracking-[.18em]">FESTAS E EVENTOS</span></a>
