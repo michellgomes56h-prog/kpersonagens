@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import Footer02 from "@/components/ui/footer-02";
+import { ShinyButton } from "@/components/ui/shiny-button";
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUpRight, CalendarDays, Check, ChevronDown, Heart, Mail, MapPin, Menu, MessageCircle, Sparkles, X } from "lucide-react";
 import { personagens } from "@/data/personagens";
@@ -21,7 +23,6 @@ const perguntas = [
   ["Como faço para solicitar um orçamento?", "Escolha seus favoritos, clique em Pedir orçamento, preencha os dados da festa e envie a mensagem pelo WhatsApp."],
   ["Como consulto valores e disponibilidade?", "Informe a data, o local e os personagens desejados para conversar diretamente com a equipe pelo WhatsApp."],
 ];
-const primary = "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold text-white shadow-[0_4px_0_#143d99] transition hover:-translate-y-0.5 active:translate-y-0.5 focus-visible:outline-2";
 const outline = "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-primary bg-white px-5 py-2.5 text-sm font-bold text-primary transition hover:bg-secondary";
 const wrap = "mx-auto max-w-6xl px-4 sm:px-6";
 const title = "font-display text-3xl font-bold leading-tight tracking-tight text-primary sm:text-5xl";
@@ -81,7 +82,7 @@ export default function Home() {
           <a href="#inicio" className="font-display text-xl font-bold leading-none tracking-tight text-primary sm:text-3xl">Kpersonagens<span className="mt-1 block font-sans text-[8px] font-semibold tracking-[.18em]">FESTAS E EVENTOS</span></a>
           <nav className="hidden items-center gap-6 text-sm font-semibold lg:flex">{nav.map(([label,href])=><a key={href} href={href} className="hover:text-primary">{label}</a>)}</nav>
           <div className="flex items-center gap-2">
-            <button onClick={budget} className="rounded-full bg-primary px-3 py-2.5 text-xs font-bold text-white sm:px-5 sm:text-sm">Orçamento{selected.length ? " ("+selected.length+")" : ""}</button>
+            <ShinyButton onClick={budget} effects={effects} className="!min-h-10 !px-3 !py-2 !text-xs sm:!px-5 sm:!text-sm">Orçamento{selected.length ? " ("+selected.length+")" : ""}</ShinyButton>
             <button onClick={()=>setMenu(!menu)} aria-label={menu?"Fechar menu":"Abrir menu"} aria-expanded={menu} className="grid size-10 place-items-center rounded-xl bg-secondary text-primary lg:hidden">{menu?<X size={21}/>:<Menu size={21}/>}</button>
           </div>
         </div>
@@ -94,7 +95,7 @@ export default function Home() {
               <div className={eyebrow}><Sparkles size={16}/> PERSONAGENS VIVOS</div>
               <h1 className="font-display text-[clamp(2.9rem,10.8vw,5.1rem)] font-bold leading-[.99] tracking-tight text-[#17377e]">A magia da sua festa <span className="mt-1 inline-block -rotate-1 rounded-xl bg-[#dce7ff] px-2 text-primary">ganha vida!</span></h1>
               <p className="my-5 max-w-xl text-[15px] leading-relaxed text-foreground/85 sm:text-lg">Personagens vivos para festas infantis e eventos em Joinville e região. Escolha os seus favoritos e faça parte dessa aventura.</p>
-              <div className="flex flex-col gap-3 min-[460px]:flex-row"><a className={primary} href="#personagens">Ver personagens <ArrowDown size={18}/></a><button className={outline} onClick={budget}>Pedir orçamento <MessageCircle size={18}/></button></div>
+              <div className="flex flex-col gap-3 min-[460px]:flex-row"><ShinyButton href="#personagens" effects={effects}>Ver personagens <ArrowDown size={18}/></ShinyButton><button className={outline} onClick={budget}>Pedir orçamento <MessageCircle size={18}/></button></div>
               <div className="mt-5 flex flex-wrap items-center gap-2 text-xs font-semibold text-primary"><MapPin size={15}/> Joinville e região <span>·</span><a href={instagram} target="_blank" rel="noreferrer">@kpersonagens</a></div>
             </div>
             <div className="relative mx-auto h-[315px] w-full max-w-[500px] sm:h-[430px]">
@@ -126,7 +127,7 @@ export default function Home() {
                 <button aria-pressed={active} onClick={()=>toggle(p.nome)} className={"mt-auto flex min-h-10 w-full items-center justify-center gap-1.5 rounded-full border-2 border-primary px-1 py-2 text-[12px] font-bold transition sm:text-sm "+(active?"bg-primary text-white":"bg-white text-primary hover:bg-secondary")}>{active?<Check size={15}/>:<Heart size={15}/>} {active?"Selecionado":p.grupo?"Quero esses":"Quero esse"}</button></div>
               </article>})}
             </div>
-            <div className="mt-8 text-center"><button className={primary} onClick={budget}><MessageCircle size={20}/> Pedir orçamento{selected.length>0&&" ("+selected.length+")"}</button><p aria-live="polite" className="mt-3 text-xs text-foreground/70">{selected.length ? selected.length+" opção(ões) selecionada(s)" : "Escolha seus favoritos ou consulte a equipe."}</p></div>
+            <div className="mt-8 text-center"><ShinyButton onClick={budget} effects={effects}><MessageCircle size={20}/> Pedir orçamento{selected.length>0&&" ("+selected.length+")"}</ShinyButton><p aria-live="polite" className="mt-3 text-xs text-foreground/70">{selected.length ? selected.length+" opção(ões) selecionada(s)" : "Escolha seus favoritos ou consulte a equipe."}</p></div>
           </div>
         </section>
         <section id="como-funciona" className={wrap+" py-14 sm:py-20"}>
@@ -141,7 +142,7 @@ export default function Home() {
           <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3"><button onClick={budget} className="grid justify-items-start gap-2 rounded-2xl bg-secondary p-4 text-left text-primary"><MessageCircle size={23}/><b>WhatsApp</b><span className="text-xs text-foreground">+55 47 9790-5314</span></button><a href={instagram} target="_blank" rel="noreferrer" className="grid gap-2 rounded-2xl bg-secondary p-4 text-primary"><Instagram size={23}/><b>Instagram</b><span className="text-xs text-foreground">@kpersonagens</span></a><a href="mailto:keilahana50@gmail.com" className="col-span-2 grid gap-2 break-all rounded-2xl bg-secondary p-4 text-primary sm:col-span-1"><Mail size={23}/><b>E-mail</b><span className="text-xs text-foreground">keilahana50@gmail.com</span></a></div>
         </section>
       </main>
-      <footer className="bg-[#17377e] pb-24 pt-12 text-white"><div className={wrap+" grid grid-cols-2 gap-8 lg:grid-cols-[1.4fr_1fr_1.2fr_1fr]"}><div className="col-span-2 lg:col-span-1"><a href="#inicio" className="font-display text-3xl font-bold">Kpersonagens</a><p className="mt-2 text-sm">Festas e Eventos · Desde 2022</p><p className="mt-2 text-xs leading-relaxed text-white/80">{endereco}</p></div><div><h3 className="mb-3 font-display text-xl font-bold">Explore</h3><div className="grid gap-2 text-sm">{nav.map(([label,href])=><a key={href} href={href}>{label}</a>)}</div></div><div><h3 className="mb-3 font-display text-xl font-bold">Horários</h3><div className="grid gap-2 text-sm"><p>Seg e Qua: 09h–17h</p><p>Ter, Qui e Sex: 09h–18h</p><p>Sáb e Dom: Fechado</p></div></div><div className="col-span-2 lg:col-span-1"><h3 className="mb-3 font-display text-xl font-bold">Contato</h3><div className="grid gap-2 text-sm"><button onClick={budget} className="text-left">WhatsApp</button><a href={instagram} target="_blank" rel="noreferrer">Instagram</a><a href="mailto:keilahana50@gmail.com">E-mail</a></div></div></div><div className={wrap+" mt-8 border-t border-white/25 pt-5 text-xs text-white/80"}>© 2026 Kpersonagens.</div></footer>
+      <Footer02 onBudget={budget} effects={effects} />
       <div className="fixed bottom-4 right-4 z-40 grid gap-2.5">
         <a href={instagram} target="_blank" rel="noreferrer" aria-label="Instagram" className="grid size-11 place-items-center rounded-full bg-primary text-white shadow-lg"><Instagram size={22}/></a>
         <button onClick={budget} aria-label="Abrir formulário de orçamento" className="relative grid size-14 place-items-center rounded-full bg-[#168348] text-white shadow-lg"><MessageCircle size={28}/>{selected.length>0&&<span className="absolute -right-1 -top-1 grid size-6 place-items-center rounded-full border-2 border-[#168348] bg-white text-xs font-extrabold text-primary">{selected.length}</span>}</button>
@@ -150,7 +151,7 @@ export default function Home() {
       <dialog ref={dialog} onClose={()=>setOpened(false)} onClick={e=>{if(e.target===e.currentTarget) close();}} aria-labelledby="budget-title" className="kp-dialog fixed inset-0 m-auto max-h-[90dvh] w-[min(94%,510px)] overflow-y-auto rounded-3xl border-0 bg-white p-0 text-foreground shadow-2xl">
         <div className="relative p-5 sm:p-8"><button onClick={close} aria-label="Fechar formulário" className="absolute right-4 top-4 grid size-9 place-items-center rounded-full bg-secondary text-primary"><X size={20}/></button><div className={eyebrow}>VAMOS PLANEJAR?</div><h2 id="budget-title" className="font-display text-4xl font-bold text-primary">Pedir orçamento</h2><p className="mt-1 text-sm">Conte um pouco sobre a sua festa.</p>
         <div className="my-4 flex flex-wrap gap-2 rounded-xl bg-[#f3f6ff] p-3"><b className="w-full text-sm text-primary">Seus personagens</b>{selected.length?selected.map(s=><button key={s} onClick={()=>toggle(s)} className="inline-flex items-center gap-1 rounded-full border border-primary/20 bg-white px-2 py-1.5 text-xs font-semibold text-primary">{s}<X size={13}/></button>):<p className="text-xs">Nenhum selecionado. Você também pode consultar as opções.</p>}</div>
-        <form onSubmit={send} className="grid gap-4">{[{label:"Nome do responsável",name:"nome",type:"text",placeholder:"Seu nome"},{label:"Data da festa",name:"data",type:"date",placeholder:""},{label:"Cidade / bairro",name:"local",type:"text",placeholder:"Onde será a festa?"}].map(f=><label key={f.name} className="grid gap-1.5 text-sm font-semibold">{f.label}<input name={f.name} type={f.type} placeholder={f.placeholder} required className="min-h-12 w-full min-w-0 rounded-xl border border-primary/25 bg-white px-3 py-2 font-normal"/></label>)}<label className="grid gap-1.5 text-sm font-semibold">Observações (opcional)<textarea name="obs" rows={3} className="rounded-xl border border-primary/25 p-3 font-normal" placeholder="Conte mais sobre o evento"/></label><button type="submit" className={primary}><MessageCircle size={19}/> Enviar pelo WhatsApp</button></form></div>
+        <form onSubmit={send} className="grid gap-4">{[{label:"Nome do responsável",name:"nome",type:"text",placeholder:"Seu nome"},{label:"Data da festa",name:"data",type:"date",placeholder:""},{label:"Cidade / bairro",name:"local",type:"text",placeholder:"Onde será a festa?"}].map(f=><label key={f.name} className="grid gap-1.5 text-sm font-semibold">{f.label}<input name={f.name} type={f.type} placeholder={f.placeholder} required className="min-h-12 w-full min-w-0 rounded-xl border border-primary/25 bg-white px-3 py-2 font-normal"/></label>)}<label className="grid gap-1.5 text-sm font-semibold">Observações (opcional)<textarea name="obs" rows={3} className="rounded-xl border border-primary/25 p-3 font-normal" placeholder="Conte mais sobre o evento"/></label><ShinyButton type="submit" effects={effects}><MessageCircle size={19}/> Enviar pelo WhatsApp</ShinyButton></form></div>
       </dialog>
     </div>
   );
