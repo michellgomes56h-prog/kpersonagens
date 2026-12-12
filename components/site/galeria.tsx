@@ -1,0 +1,58 @@
+import Image from "next/image";
+
+import type { FotoGaleria } from "@/data/galeria";
+import { cn } from "@/lib/utils";
+
+type GaleriaProps = {
+  id: string;
+  titulo: string;
+  fotos: FotoGaleria[];
+  /** Fundo cinza claro (#F3F4F7) para alternar com as seções brancas */
+  fundoCinza?: boolean;
+  /** Colunas no desktop (padrão 4); use 3 quando houver poucas fotos */
+  colunasDesktop?: 3 | 4;
+};
+
+export function Galeria({ id, titulo, fotos, fundoCinza, colunasDesktop = 4 }: GaleriaProps) {
+  return (
+    <section
+      id={id}
+      aria-labelledby={`titulo-${id}`}
+      className={cn("py-16 sm:py-24", fundoCinza ? "bg-secondary" : "bg-background")}
+    >
+      <div className="mx-auto max-w-6xl px-5">
+        <h2
+          id={`titulo-${id}`}
+          className="font-display text-3xl font-bold text-primary sm:text-5xl"
+        >
+          {titulo}
+        </h2>
+
+        {/* Mosaico: cada foto aparece inteira, na proporção original */}
+        <ul
+          className={cn(
+            "mt-8 columns-2 gap-3 sm:mt-12 sm:columns-3 sm:gap-5",
+            colunasDesktop === 4 && "lg:columns-4",
+          )}
+        >
+          {fotos.map((f) => (
+            <li key={f.arquivo} className="mb-3 break-inside-avoid sm:mb-5">
+              <Image
+                src={`/galeria/${f.arquivo}`}
+                alt={f.alt}
+                width={f.largura}
+                height={f.altura}
+                loading="lazy"
+                sizes="(min-width: 1024px) 280px, (min-width: 640px) 33vw, 50vw"
+                className={cn(
+                  "h-auto w-full rounded-2xl",
+                  fundoCinza ? "bg-background" : "bg-secondary",
+                )}
+              />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
