@@ -19,6 +19,8 @@ export const fotosRecreacao: FotoGaleria[] = [
   { arquivo: "pintura-cogumelo.jpg", alt: "Pintura de cogumelo no braço de uma criança", largura: 1054, altura: 1400 },
   { arquivo: "piscina.jpg", alt: "Crianças brincando na piscina durante a festa", largura: 787, altura: 1400 },
   { arquivo: "festa-dinossauro.jpg", alt: "Crianças sentadas em uma festa com tema de dinossauro", largura: 1400, altura: 788 },
+  { arquivo: "festa-brincadeira-1.jpg", alt: "Mulher brincando com uma criança em uma festa infantil", largura: 900, altura: 1600 },
+  { arquivo: "festa-brincadeira-2.jpg", alt: "Mulher brincando com uma criança em uma mesinha de festa infantil", largura: 900, altura: 1600 },
 ];
 
 export const fotosShows: FotoGaleria[] = [
