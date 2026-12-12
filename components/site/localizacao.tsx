@@ -11,22 +11,22 @@ export function Localizacao() {
     <section
       id="localizacao"
       aria-labelledby="titulo-localizacao"
-      className="bg-background py-16 sm:py-24"
+      className="bg-secondary py-16 sm:py-24"
     >
       <div className="mx-auto max-w-4xl px-5">
         <h2
           id="titulo-localizacao"
-          className="font-display text-3xl font-bold text-primary sm:text-5xl"
+          className="titulo-secao revelar font-display text-3xl font-bold text-primary sm:text-5xl"
         >
           Onde nos encontrar
         </h2>
 
-        <p className="mt-5 flex items-start gap-2 text-lg text-foreground">
+        <p className="revelar mt-5 flex items-start gap-2 text-lg text-foreground">
           <MapPin className="mt-1 size-5 shrink-0 text-primary" aria-hidden="true" />
           <span>{ENDERECO}</span>
         </p>
 
-        <div className="mt-6 overflow-hidden rounded-2xl bg-secondary">
+        <div className="revelar mt-6 overflow-hidden rounded-2xl bg-background">
           <iframe
             title="Mapa com a localização da Kpersonagens, Rua Carlos Koepp, 91, Saguaçu, Joinville/SC"
             src={MAPA_EMBED}

@@ -7,11 +7,11 @@ import { MENSAGEM_ORCAMENTO, whatsappUrl } from "@/lib/whatsapp";
 export function Header() {
   return (
     <header className="border-b border-border bg-background">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-5">
         <a href="#topo" aria-label="Kpersonagens, início">
-          <Logo />
+          <Logo className="text-xl sm:text-2xl" />
         </a>
-        <Button asChild size="sm">
+        <Button asChild size="sm" className="px-3.5 text-[13px] sm:px-4 sm:text-sm">
           <a
             href={whatsappUrl(MENSAGEM_ORCAMENTO)}
             target="_blank"

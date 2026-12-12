@@ -65,6 +65,3 @@ export const personagens: Personagem[] = [
   { nome: "Cuca e amigos", arquivo: "cuca-e-amigos.jpg", grupo: true },
   { nome: "T-Rex", arquivo: "t-rex.jpg", posicao: "50% 15%" },
 ];
-
-/** Nomes sem repetição, para o select do formulário (um personagem pode ter várias fotos). */
-export const nomesPersonagens = [...new Set(personagens.map((p) => p.nome))];

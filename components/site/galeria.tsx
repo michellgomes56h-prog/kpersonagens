@@ -23,7 +23,7 @@ export function Galeria({ id, titulo, fotos, fundoCinza, colunasDesktop = 4 }: G
       <div className="mx-auto max-w-6xl px-5">
         <h2
           id={`titulo-${id}`}
-          className="font-display text-3xl font-bold text-primary sm:text-5xl"
+          className="titulo-secao revelar font-display text-3xl font-bold text-primary sm:text-5xl"
         >
           {titulo}
         </h2>
@@ -36,7 +36,7 @@ export function Galeria({ id, titulo, fotos, fundoCinza, colunasDesktop = 4 }: G
           )}
         >
           {fotos.map((f) => (
-            <li key={f.arquivo} className="mb-3 break-inside-avoid sm:mb-5">
+            <li key={f.arquivo} className="revelar mb-3 break-inside-avoid sm:mb-5">
               <Image
                 src={`/galeria/${f.arquivo}`}
                 alt={f.alt}
@@ -45,7 +45,7 @@ export function Galeria({ id, titulo, fotos, fundoCinza, colunasDesktop = 4 }: G
                 loading="lazy"
                 sizes="(min-width: 1024px) 280px, (min-width: 640px) 33vw, 50vw"
                 className={cn(
-                  "h-auto w-full rounded-2xl",
+                  "h-auto w-full rounded-2xl transition-transform duration-300 hover:scale-[1.02]",
                   fundoCinza ? "bg-background" : "bg-secondary",
                 )}
               />

@@ -2,10 +2,12 @@
 
 import Image from "next/image";
 import { useRef } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, MessageCircle } from "lucide-react";
 
+import { Button } from "@/components/ui/button";
 import type { Personagem } from "@/data/personagens";
 import { cn } from "@/lib/utils";
+import { whatsappUrl } from "@/lib/whatsapp";
 
 type Item = Personagem & { disponivel: boolean };
 
@@ -22,21 +24,30 @@ export function CarrosselPersonagens({ itens }: { itens: Item[] }) {
     });
   }
 
+  function quero(p: Item) {
+    // O WhatsApp não anexa arquivo por link: manda o endereço da foto, que aparece como prévia.
+    const foto = `${window.location.origin}/personagens/${encodeURI(p.arquivo)}`;
+    const texto = p.disponivel
+      ? `Oi, tudo bem? Vim pelo site e gostaria de informações sobre esse personagem:\n${foto}`
+      : `Oi, tudo bem? Vim pelo site e gostaria de informações sobre esse personagem: ${p.nome}`;
+    window.open(whatsappUrl(texto), "_blank", "noopener,noreferrer");
+  }
+
   return (
     <div className="relative mt-8 sm:mt-12">
       <ul
         ref={trilho}
         aria-label="Lista de personagens, role para o lado"
         tabIndex={0}
-        className="sem-barra flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-pl-[var(--borda)] px-[var(--borda)] pb-2 [--borda:1.25rem] sm:gap-5 lg:[--borda:max(1.25rem,calc((100vw-72rem)/2+1.25rem))]"
+        className="revelar sem-barra flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-pl-[var(--borda)] px-[var(--borda)] pb-2 [--borda:1.25rem] sm:gap-5 lg:[--borda:max(1.25rem,calc((100vw-72rem)/2+1.25rem))]"
       >
         {itens.map((p) => (
           <li
             key={p.arquivo}
             className="w-[42vw] shrink-0 snap-start sm:w-56 lg:w-60"
           >
-            <figure>
-              <div className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-secondary">
+            <figure className="group">
+              <div className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-secondary transition-transform duration-300 group-hover:-translate-y-1">
                 {p.disponivel ? (
                   <Image
                     src={`/personagens/${p.arquivo}`}
@@ -45,7 +56,10 @@ export function CarrosselPersonagens({ itens }: { itens: Item[] }) {
                     sizes="(min-width: 1024px) 240px, (min-width: 640px) 224px, 42vw"
                     loading="lazy"
                     style={p.grupo ? undefined : { objectPosition: p.posicao }}
-                    className={p.grupo ? "object-contain" : "object-cover"}
+                    className={cn(
+                      "transition-transform duration-500",
+                      p.grupo ? "object-contain" : "object-cover group-hover:scale-105",
+                    )}
                   />
                 ) : (
                   <div
@@ -57,13 +71,16 @@ export function CarrosselPersonagens({ itens }: { itens: Item[] }) {
                   </div>
                 )}
               </div>
-              <figcaption
-                className={cn(
-                  "mt-3 text-balance text-center font-display text-base font-semibold leading-snug text-foreground sm:text-lg",
-                )}
+              <Button
+                type="button"
+                size="sm"
+                onClick={() => quero(p)}
+                aria-label={`Quero esse: ${p.nome}`}
+                className="mt-3 w-full transition-transform active:scale-95"
               >
-                {p.nome}
-              </figcaption>
+                <MessageCircle className="size-4" aria-hidden="true" />
+                Quero esse
+              </Button>
             </figure>
           </li>
         ))}

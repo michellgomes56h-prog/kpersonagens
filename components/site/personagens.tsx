@@ -20,7 +20,7 @@ export function Personagens() {
       <div className="mx-auto max-w-6xl px-5">
         <h2
           id="titulo-personagens"
-          className="font-display text-3xl font-bold text-primary sm:text-5xl"
+          className="titulo-secao revelar font-display text-3xl font-bold text-primary sm:text-5xl"
         >
           Nossos personagens
         </h2>
