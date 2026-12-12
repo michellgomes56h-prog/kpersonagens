@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input, campoBase } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { personagens } from "@/data/personagens";
+import { nomesPersonagens } from "@/data/personagens";
 import { cn } from "@/lib/utils";
 import { whatsappUrl } from "@/lib/whatsapp";
 
@@ -124,9 +124,9 @@ export function FormularioPedido() {
           <option value="" disabled>
             Escolha um personagem
           </option>
-          {personagens.map((p) => (
-            <option key={p.arquivo} value={p.nome}>
-              {p.nome}
+          {nomesPersonagens.map((nome) => (
+            <option key={nome} value={nome}>
+              {nome}
             </option>
           ))}
         </select>
