@@ -44,7 +44,7 @@ export function Hero() {
         </p>
         <div style={atraso("0.45s")} className="entrada mt-10">
           <div className="pulso rounded-full">
-            <ShinyButton href={whatsappUrl(MENSAGEM_ORCAMENTO)}>Pedir orçamento</ShinyButton>
+            <ShinyButton href={whatsappUrl(MENSAGEM_ORCAMENTO)} label="Pedir orçamento" />
           </div>
         </div>
       </div>
