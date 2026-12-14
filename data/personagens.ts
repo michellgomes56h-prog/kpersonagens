@@ -31,9 +31,6 @@ export const personagens: Personagem[] = [
   { nome: "Papai Noel", arquivo: "papai-noel.jpg", posicao: "50% 10%" },
   { nome: "Mamãe Noel e Papai Noel", arquivo: "mamae-noel.jpg", grupo: true },
   { nome: "Aurora", arquivo: "aurora.jpg" },
-  // ATENÇÃO: chiquinha.jpg hoje mostra o trio Mario, Peach e Yoshi (grupo).
-  // Quando a foto certa da Chiquinha chegar, troque o arquivo e remova "grupo".
-  { nome: "Chiquinha", arquivo: "chiquinha.jpg", grupo: true },
   { nome: "Chiquititas", arquivo: "chiquititas.jpg", grupo: true },
   { nome: "Emília", arquivo: "emilia.jpg", posicao: "50% 20%" },
   // A foto mostra duas pessoas em trajes de luxo.
