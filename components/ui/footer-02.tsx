@@ -60,8 +60,8 @@ const COLUMNS: readonly FooterColumn[] = [
 
 const Footer02 = () => {
   return (
-    // O fundo cinza da faixa externa continua o da seção de cima, para os cantos arredondados ficarem limpos.
-    <div className="bg-secondary">
+    // O fundo cinza da faixa externa continua o da seção de cima (branco), para os cantos arredondados ficarem limpos.
+    <div className="bg-background">
       <footer
         data-slot="footer"
         className="relative mx-2 rounded-t-3xl border-t border-primary-foreground/30 bg-primary text-primary-foreground xl:mx-4"

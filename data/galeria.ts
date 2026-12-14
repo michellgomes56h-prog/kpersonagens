@@ -24,6 +24,8 @@ export const fotosRecreacao: FotoGaleria[] = [
 ];
 
 export const fotosShows: FotoGaleria[] = [
+  { arquivo: "evento-grupo.jpg", alt: "Convidados de um evento posando para foto com dois personagens no chão, em frente ao palco", largura: 1400, altura: 1050 },
+  { arquivo: "evento-palco.jpg", alt: "Personagem de máscara e roupa vermelha e amarela se apresentando no palco, ao lado de um cantor com violão", largura: 1050, altura: 1400 },
   { arquivo: "show-patrulha-canina.jpg", alt: "Show da Patrulha Canina com crianças fantasiadas na plateia", largura: 1400, altura: 788 },
   { arquivo: "natal-1.jpg", alt: "Show de Natal no palco, com personagens e crianças na plateia", largura: 787, altura: 1400 },
   { arquivo: "natal-2.jpg", alt: "Show de Natal no palco, com personagens e crianças na plateia", largura: 787, altura: 1400 },

@@ -11,7 +11,7 @@ export function Localizacao() {
     <section
       id="localizacao"
       aria-labelledby="titulo-localizacao"
-      className="bg-secondary py-16 sm:py-24"
+      className="bg-background py-16 sm:py-24"
     >
       <div className="mx-auto max-w-4xl px-5">
         <h2
@@ -26,7 +26,7 @@ export function Localizacao() {
           <span>{ENDERECO}</span>
         </p>
 
-        <div className="revelar mt-6 overflow-hidden rounded-2xl bg-background">
+        <div className="revelar mt-6 overflow-hidden rounded-2xl bg-secondary">
           <iframe
             title="Mapa com a localização da Kpersonagens, Rua Carlos Koepp, 91, Saguaçu, Joinville/SC"
             src={MAPA_EMBED}
