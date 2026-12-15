@@ -1,5 +1,8 @@
 import Image from "next/image";
 
+import { Confete } from "@/components/site/confete";
+import { Onda } from "@/components/site/onda";
+import { temas, type Tema } from "@/components/site/temas";
 import type { FotoGaleria } from "@/data/galeria";
 import { cn } from "@/lib/utils";
 
@@ -7,54 +10,57 @@ type GaleriaProps = {
   id: string;
   titulo: string;
   fotos: FotoGaleria[];
-  /** Cor de fundo da seção, para alternar entre branco, amarelo claro e azul claro */
-  fundo?: "branco" | "amarelo" | "azul";
+  /** Cor da seção (fundo cheio, onda no topo e título combinando) */
+  tema?: Tema;
+  /** Cores do confete (classes text-...) */
+  confete?: string[];
   /** Colunas no desktop (padrão 4); use 3 quando houver poucas fotos */
   colunasDesktop?: 3 | 4;
 };
 
-const fundos = {
-  branco: "bg-background",
-  amarelo: "bg-amarelo-claro",
-  azul: "bg-azul-claro",
-};
-
-export function Galeria({ id, titulo, fotos, fundo = "branco", colunasDesktop = 4 }: GaleriaProps) {
+export function Galeria({ id, titulo, fotos, tema = "branco", confete, colunasDesktop = 4 }: GaleriaProps) {
+  const t = temas[tema];
   return (
     <section
       id={id}
       aria-labelledby={`titulo-${id}`}
-      className={cn("py-16 sm:py-24", fundos[fundo])}
+      className={cn("relative py-20 sm:py-28", t.fundo)}
     >
-      <div className="mx-auto max-w-6xl px-5">
+      <Onda className={t.onda} />
+      {confete && <Confete cores={confete} />}
+      <div className="relative mx-auto max-w-6xl px-5">
         <h2
           id={`titulo-${id}`}
-          className="titulo-secao revelar font-display text-3xl font-bold text-primary sm:text-5xl"
+          className={cn("titulo-secao revelar font-display text-3xl font-bold sm:text-5xl", t.titulo, t.barra)}
         >
           {titulo}
         </h2>
 
-        {/* Mosaico: cada foto aparece inteira, na proporção original */}
+        {/* Mosaico: cada foto aparece inteira, na proporção original, como um adesivo */}
         <ul
           className={cn(
-            "mt-8 columns-2 gap-3 sm:mt-12 sm:columns-3 sm:gap-5",
+            "mt-8 columns-2 gap-4 sm:mt-12 sm:columns-3 sm:gap-6",
             colunasDesktop === 4 && "lg:columns-4",
           )}
         >
-          {fotos.map((f) => (
-            <li key={f.arquivo} className="revelar mb-3 break-inside-avoid sm:mb-5">
-              <Image
-                src={`/galeria/${f.arquivo}`}
-                alt={f.alt}
-                width={f.largura}
-                height={f.altura}
-                loading="lazy"
-                sizes="(min-width: 1024px) 280px, (min-width: 640px) 33vw, 50vw"
+          {fotos.map((f, i) => (
+            <li key={f.arquivo} className="revelar mb-4 break-inside-avoid sm:mb-6">
+              <div
                 className={cn(
-                  "h-auto w-full rounded-2xl transition-transform duration-300 hover:scale-[1.02]",
-                  "bg-background",
+                  "rounded-2xl bg-white p-1.5 shadow-[0_8px_0_0_rgb(0_0_0/0.14)] transition-transform duration-300 hover:rotate-0 hover:scale-[1.04] sm:p-2",
+                  i % 2 === 0 ? "-rotate-1" : "rotate-1",
                 )}
-              />
+              >
+                <Image
+                  src={`/galeria/${f.arquivo}`}
+                  alt={f.alt}
+                  width={f.largura}
+                  height={f.altura}
+                  loading="lazy"
+                  sizes="(min-width: 1024px) 280px, (min-width: 640px) 33vw, 50vw"
+                  className="h-auto w-full rounded-xl bg-secondary"
+                />
+              </div>
             </li>
           ))}
         </ul>

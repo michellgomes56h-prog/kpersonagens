@@ -1,6 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 
+import { Onda } from "@/components/site/onda";
+import { Confete } from "@/components/site/confete";
 import { CarrosselPersonagens } from "@/components/site/carrossel-personagens";
 import { personagens } from "@/data/personagens";
 
@@ -15,9 +17,11 @@ export function Personagens() {
     <section
       id="personagens"
       aria-labelledby="titulo-personagens"
-      className="bg-background py-16 sm:py-24"
+      className="relative bg-background py-20 sm:py-28"
     >
-      <div className="mx-auto max-w-6xl px-5">
+      <Onda className="text-background" />
+      <Confete cores={["text-amarelo", "text-vermelho", "text-primary"]} className="opacity-60" />
+      <div className="relative mx-auto max-w-6xl px-5">
         <h2
           id="titulo-personagens"
           className="titulo-secao revelar font-display text-3xl font-bold text-primary sm:text-5xl"

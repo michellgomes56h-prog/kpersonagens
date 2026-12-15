@@ -11,7 +11,7 @@ export function Header() {
         <a href="#topo" aria-label="Kpersonagens, início">
           <Logo className="text-xl sm:text-2xl" />
         </a>
-        <Button asChild size="sm" className="px-3.5 text-[13px] sm:px-4 sm:text-sm">
+        <Button asChild size="sm" variant="vermelho" className="balanca px-3.5 text-[13px] sm:px-4 sm:text-sm">
           <a
             href={whatsappUrl(MENSAGEM_ORCAMENTO)}
             target="_blank"

@@ -11,10 +11,12 @@ import { whatsappUrl } from "@/lib/whatsapp";
 
 type Item = Personagem & { disponivel: boolean };
 
-// Os botões "Quero esse" alternam entre azul, vermelho e amarelo
-const CORES_BOTAO = ["default", "vermelho", "amarelo"] as const;
-// Fundo atrás da foto, também alternando as três cores da marca
-const CORES_FUNDO = ["bg-azul-claro", "bg-vermelho-claro", "bg-amarelo-claro"] as const;
+// Cada card é um "adesivo" colorido, alternando azul, vermelho e amarelo
+const CARDS = [
+  { moldura: "bg-primary", fundo: "bg-azul-claro", botao: "text-primary", giro: "-rotate-2" },
+  { moldura: "bg-vermelho", fundo: "bg-vermelho-claro", botao: "text-vermelho", giro: "rotate-2" },
+  { moldura: "bg-amarelo", fundo: "bg-amarelo-claro", botao: "text-foreground", giro: "-rotate-1" },
+] as const;
 
 export function CarrosselPersonagens({ itens }: { itens: Item[] }) {
   const trilho = useRef<HTMLUListElement>(null);
@@ -44,20 +46,21 @@ export function CarrosselPersonagens({ itens }: { itens: Item[] }) {
         ref={trilho}
         aria-label="Lista de personagens, role para o lado"
         tabIndex={0}
-        className="revelar sem-barra flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-pl-[var(--borda)] px-[var(--borda)] pb-2 [--borda:1.25rem] sm:gap-5 lg:[--borda:max(1.25rem,calc((100vw-72rem)/2+1.25rem))]"
+        className="revelar sem-barra flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-pl-[var(--borda)] px-[var(--borda)] py-5 [--borda:1.25rem] sm:gap-5 lg:[--borda:max(1.25rem,calc((100vw-72rem)/2+1.25rem))]"
       >
         {itens.map((p, i) => (
           <li
             key={p.arquivo}
             className="w-[42vw] shrink-0 snap-start sm:w-56 lg:w-60"
           >
-            <figure className="group">
-              <div
-                className={cn(
-                  "relative aspect-[3/4] overflow-hidden rounded-2xl transition-transform duration-300 group-hover:-translate-y-1",
-                  CORES_FUNDO[i % 3],
-                )}
-              >
+            <figure
+              className={cn(
+                "group rounded-3xl p-2 shadow-[0_8px_0_0_rgb(0_0_0/0.14)] transition-transform duration-300 hover:rotate-0 hover:-translate-y-1.5 hover:scale-[1.03]",
+                CARDS[i % 3].moldura,
+                CARDS[i % 3].giro,
+              )}
+            >
+              <div className={cn("relative aspect-[3/4] overflow-hidden rounded-2xl", CARDS[i % 3].fundo)}>
                 {p.disponivel ? (
                   <Image
                     src={`/personagens/${p.arquivo}`}
@@ -84,10 +87,10 @@ export function CarrosselPersonagens({ itens }: { itens: Item[] }) {
               <Button
                 type="button"
                 size="sm"
-                variant={CORES_BOTAO[i % 3]}
+                variant="branco"
                 onClick={() => quero(p)}
                 aria-label={`Quero esse: ${p.nome}`}
-                className="mt-3 w-full transition-transform active:scale-95"
+                className={cn("balanca mt-2 w-full transition-transform active:scale-95", CARDS[i % 3].botao)}
               >
                 <MessageCircle className="size-4" aria-hidden="true" />
                 Quero esse

@@ -1,22 +1,30 @@
+import { Confete } from "@/components/site/confete";
+import { Onda } from "@/components/site/onda";
+import { temas } from "@/components/site/temas";
 import { videos } from "@/data/videos";
+import { cn } from "@/lib/utils";
+
+const t = temas.vermelho;
 
 export function Videos() {
   return (
-    <section id="videos" aria-labelledby="titulo-videos" className="bg-vermelho-claro py-16 sm:py-24">
-      <div className="mx-auto max-w-6xl px-5">
+    <section id="videos" aria-labelledby="titulo-videos" className={cn("relative py-20 sm:py-28", t.fundo)}>
+      <Onda className={t.onda} />
+      <Confete cores={["text-amarelo", "text-white", "text-primary"]} />
+      <div className="relative mx-auto max-w-6xl px-5">
         <h2
           id="titulo-videos"
-          className="titulo-secao revelar font-display text-3xl font-bold text-primary sm:text-5xl"
+          className={cn("titulo-secao revelar font-display text-3xl font-bold sm:text-5xl", t.titulo, t.barra)}
         >
           Vídeos
         </h2>
 
         {/* Celular: 2 vídeos lado a lado e rolagem para o lado. Desktop: os 3 na mesma linha. */}
         <div className="revelar mt-8 sm:mt-12">
-          <ul className="sem-barra -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-pl-5 px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-5 sm:overflow-visible sm:px-0">
+          <ul className="sem-barra -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-pl-5 px-5 py-3 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-5 sm:overflow-visible sm:px-0">
             {videos.map((v) => (
               <li key={v.arquivo} className="w-[44vw] shrink-0 snap-start sm:w-auto">
-                <div className="aspect-[9/16] overflow-hidden rounded-2xl bg-background">
+                <div className="aspect-[9/16] overflow-hidden rounded-3xl border-4 border-white bg-black shadow-[0_8px_0_0_rgb(0_0_0/0.18)]">
                   <video
                     controls
                     playsInline
