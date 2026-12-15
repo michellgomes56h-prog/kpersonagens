@@ -14,8 +14,8 @@ export default function Home() {
       <main className="flex-1">
         <Hero />
         <Personagens />
-        <Galeria id="recreacao" titulo="Recreação e oficinas" fotos={fotosRecreacao} fundoCinza />
-        <Galeria id="shows" titulo="Shows e eventos" fotos={fotosShows} colunasDesktop={3} />
+        <Galeria id="recreacao" titulo="Recreação e oficinas" fotos={fotosRecreacao} fundo="amarelo" />
+        <Galeria id="shows" titulo="Shows e eventos" fotos={fotosShows} fundo="azul" colunasDesktop={3} />
         <Videos />
         <Localizacao />
       </main>

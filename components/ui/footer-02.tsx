@@ -2,7 +2,7 @@
 // MIT · Mohammad Shehadeh · https://github.com/MohammadShehadeh/hirael
 //
 // Adaptado para a Kpersonagens: removidas as colunas Product, Resources e Company
-// e os links Terms, Privacy e Status; fundo azul-royal, conteúdo e textos próprios.
+// e os links Terms, Privacy e Status; fundo azul-royal com faixa amarela e vermelha, conteúdo e textos próprios.
 // A entrada animada passou a acontecer quando o rodapé aparece na tela (ao rolar).
 
 import { AtSign, Clock, Mail, MapPin, MessageCircle } from 'lucide-react';
@@ -66,6 +66,7 @@ const Footer02 = () => {
         data-slot="footer"
         className="relative mx-2 rounded-t-3xl border-t border-primary-foreground/30 bg-primary text-primary-foreground xl:mx-4"
       >
+        <div aria-hidden className="faixa-rodape absolute left-1/2 top-0 w-40 -translate-x-1/2 rounded-b-full" />
         <div data-slot="footer-inner" className="relative mx-auto w-full max-w-[1480px] px-4 py-12 lg:py-16">
           <div
             aria-hidden
@@ -74,7 +75,9 @@ const Footer02 = () => {
 
           <div className="relative flex flex-col gap-10 lg:flex-row">
             <div data-slot="footer-brand" className={cn(ENTER, 'flex flex-col gap-2 lg:w-1/3')}>
-              <span className="font-display text-3xl font-bold leading-none tracking-tight">Kpersonagens</span>
+              <span className="font-display text-3xl font-bold leading-none tracking-tight">
+                Kpersonagens
+              </span>
               <p className="mt-1 max-w-xs text-base leading-relaxed">Festas e Eventos | Kpersonagens</p>
               <p className="max-w-xs text-base leading-relaxed">Empresa desde 2022</p>
             </div>
@@ -86,7 +89,7 @@ const Footer02 = () => {
             >
               {COLUMNS.map((col) => (
                 <div data-slot="footer-column" key={col.title} className={ENTER}>
-                  <h3 className="font-display text-lg font-semibold">{col.title}</h3>
+                  <h3 className="font-display text-lg font-semibold text-amarelo">{col.title}</h3>
                   <ul className="mt-3 space-y-2.5">
                     {col.items.map((item) => {
                       const Icon = item.icon;

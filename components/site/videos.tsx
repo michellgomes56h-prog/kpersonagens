@@ -2,7 +2,7 @@ import { videos } from "@/data/videos";
 
 export function Videos() {
   return (
-    <section id="videos" aria-labelledby="titulo-videos" className="bg-secondary py-16 sm:py-24">
+    <section id="videos" aria-labelledby="titulo-videos" className="bg-vermelho-claro py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-5">
         <h2
           id="titulo-videos"

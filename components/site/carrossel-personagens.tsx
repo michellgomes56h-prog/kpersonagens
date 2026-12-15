@@ -11,6 +11,11 @@ import { whatsappUrl } from "@/lib/whatsapp";
 
 type Item = Personagem & { disponivel: boolean };
 
+// Os botões "Quero esse" alternam entre azul, vermelho e amarelo
+const CORES_BOTAO = ["default", "vermelho", "amarelo"] as const;
+// Fundo atrás da foto, também alternando as três cores da marca
+const CORES_FUNDO = ["bg-azul-claro", "bg-vermelho-claro", "bg-amarelo-claro"] as const;
+
 export function CarrosselPersonagens({ itens }: { itens: Item[] }) {
   const trilho = useRef<HTMLUListElement>(null);
 
@@ -41,13 +46,18 @@ export function CarrosselPersonagens({ itens }: { itens: Item[] }) {
         tabIndex={0}
         className="revelar sem-barra flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-pl-[var(--borda)] px-[var(--borda)] pb-2 [--borda:1.25rem] sm:gap-5 lg:[--borda:max(1.25rem,calc((100vw-72rem)/2+1.25rem))]"
       >
-        {itens.map((p) => (
+        {itens.map((p, i) => (
           <li
             key={p.arquivo}
             className="w-[42vw] shrink-0 snap-start sm:w-56 lg:w-60"
           >
             <figure className="group">
-              <div className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-secondary transition-transform duration-300 group-hover:-translate-y-1">
+              <div
+                className={cn(
+                  "relative aspect-[3/4] overflow-hidden rounded-2xl transition-transform duration-300 group-hover:-translate-y-1",
+                  CORES_FUNDO[i % 3],
+                )}
+              >
                 {p.disponivel ? (
                   <Image
                     src={`/personagens/${p.arquivo}`}
@@ -74,6 +84,7 @@ export function CarrosselPersonagens({ itens }: { itens: Item[] }) {
               <Button
                 type="button"
                 size="sm"
+                variant={CORES_BOTAO[i % 3]}
                 onClick={() => quero(p)}
                 aria-label={`Quero esse: ${p.nome}`}
                 className="mt-3 w-full transition-transform active:scale-95"
@@ -92,7 +103,7 @@ export function CarrosselPersonagens({ itens }: { itens: Item[] }) {
           type="button"
           onClick={() => rolar(-1)}
           aria-label="Personagens anteriores"
-          className="grid size-11 place-items-center rounded-full border-2 border-primary text-primary transition-colors hover:bg-secondary"
+          className="grid size-11 place-items-center rounded-full border-2 border-primary text-primary transition-colors hover:bg-azul-claro"
         >
           <ChevronLeft className="size-5" aria-hidden="true" />
         </button>
@@ -100,7 +111,7 @@ export function CarrosselPersonagens({ itens }: { itens: Item[] }) {
           type="button"
           onClick={() => rolar(1)}
           aria-label="Próximos personagens"
-          className="grid size-11 place-items-center rounded-full bg-primary text-primary-foreground transition-colors hover:bg-primary/90"
+          className="grid size-11 place-items-center rounded-full bg-vermelho text-white transition-colors hover:bg-vermelho/90"
         >
           <ChevronRight className="size-5" aria-hidden="true" />
         </button>

@@ -6,7 +6,7 @@ import { MENSAGEM_ORCAMENTO, whatsappUrl } from "@/lib/whatsapp";
 
 export function Header() {
   return (
-    <header className="border-b border-border bg-background">
+    <header className="bg-background">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-5">
         <a href="#topo" aria-label="Kpersonagens, início">
           <Logo className="text-xl sm:text-2xl" />
@@ -22,6 +22,7 @@ export function Header() {
           </a>
         </Button>
       </div>
+      <div aria-hidden="true" className="faixa-tricolor" />
     </header>
   );
 }

@@ -22,11 +22,11 @@ export function Localizacao() {
         </h2>
 
         <p className="revelar mt-5 flex items-start gap-2 text-lg text-foreground">
-          <MapPin className="mt-1 size-5 shrink-0 text-primary" aria-hidden="true" />
+          <MapPin className="mt-1 size-5 shrink-0 text-vermelho" aria-hidden="true" />
           <span>{ENDERECO}</span>
         </p>
 
-        <div className="revelar mt-6 overflow-hidden rounded-2xl bg-secondary">
+        <div className="revelar mt-6 overflow-hidden rounded-2xl border-4 border-amarelo bg-secondary">
           <iframe
             title="Mapa com a localização da Kpersonagens, Rua Carlos Koepp, 91, Saguaçu, Joinville/SC"
             src={MAPA_EMBED}

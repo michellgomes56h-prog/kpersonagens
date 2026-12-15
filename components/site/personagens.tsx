@@ -15,7 +15,7 @@ export function Personagens() {
     <section
       id="personagens"
       aria-labelledby="titulo-personagens"
-      className="border-t border-border bg-background py-16 sm:py-24"
+      className="bg-background py-16 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-5">
         <h2

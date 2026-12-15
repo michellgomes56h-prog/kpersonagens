@@ -7,18 +7,24 @@ type GaleriaProps = {
   id: string;
   titulo: string;
   fotos: FotoGaleria[];
-  /** Fundo cinza claro (#F3F4F7) para alternar com as seções brancas */
-  fundoCinza?: boolean;
+  /** Cor de fundo da seção, para alternar entre branco, amarelo claro e azul claro */
+  fundo?: "branco" | "amarelo" | "azul";
   /** Colunas no desktop (padrão 4); use 3 quando houver poucas fotos */
   colunasDesktop?: 3 | 4;
 };
 
-export function Galeria({ id, titulo, fotos, fundoCinza, colunasDesktop = 4 }: GaleriaProps) {
+const fundos = {
+  branco: "bg-background",
+  amarelo: "bg-amarelo-claro",
+  azul: "bg-azul-claro",
+};
+
+export function Galeria({ id, titulo, fotos, fundo = "branco", colunasDesktop = 4 }: GaleriaProps) {
   return (
     <section
       id={id}
       aria-labelledby={`titulo-${id}`}
-      className={cn("py-16 sm:py-24", fundoCinza ? "bg-secondary" : "bg-background")}
+      className={cn("py-16 sm:py-24", fundos[fundo])}
     >
       <div className="mx-auto max-w-6xl px-5">
         <h2
@@ -46,7 +52,7 @@ export function Galeria({ id, titulo, fotos, fundoCinza, colunasDesktop = 4 }: G
                 sizes="(min-width: 1024px) 280px, (min-width: 640px) 33vw, 50vw"
                 className={cn(
                   "h-auto w-full rounded-2xl transition-transform duration-300 hover:scale-[1.02]",
-                  fundoCinza ? "bg-background" : "bg-secondary",
+                  "bg-background",
                 )}
               />
             </li>
