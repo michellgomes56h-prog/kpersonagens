@@ -36,7 +36,7 @@ export function CarrosselPersonagens({ itens }: { itens: Item[] }) {
     const foto = `${window.location.origin}/personagens/${encodeURI(p.arquivo)}`;
     const texto = p.disponivel
       ? `Oi, tudo bem? Vim pelo site e gostaria de informações sobre esse personagem:\n${foto}`
-      : `Oi, tudo bem? Vim pelo site e gostaria de informações sobre esse personagem: ${p.nome}`;
+      : "Oi, tudo bem? Vim pelo site e gostaria de informações sobre esse personagem.";
     window.open(whatsappUrl(texto), "_blank", "noopener,noreferrer");
   }
 
@@ -64,7 +64,7 @@ export function CarrosselPersonagens({ itens }: { itens: Item[] }) {
                 {p.disponivel ? (
                   <Image
                     src={`/personagens/${p.arquivo}`}
-                    alt={p.nome}
+                    alt={p.nome ?? "Foto de personagem"}
                     fill
                     sizes="(min-width: 1024px) 240px, (min-width: 640px) 224px, 42vw"
                     loading="lazy"
@@ -77,7 +77,7 @@ export function CarrosselPersonagens({ itens }: { itens: Item[] }) {
                 ) : (
                   <div
                     role="img"
-                    aria-label={p.nome}
+                    aria-label={p.nome ?? "Foto de personagem"}
                     className="flex h-full items-center justify-center p-4 text-center font-display text-lg font-semibold text-foreground"
                   >
                     {p.nome}
@@ -89,7 +89,7 @@ export function CarrosselPersonagens({ itens }: { itens: Item[] }) {
                 size="sm"
                 variant="branco"
                 onClick={() => quero(p)}
-                aria-label={`Quero esse: ${p.nome}`}
+                aria-label={p.nome ? `Quero esse: ${p.nome}` : `Quero esse, personagem ${i + 1}`}
                 className={cn("balanca mt-2 w-full transition-transform active:scale-95", CARDS[i % 3].botao)}
               >
                 <MessageCircle className="size-4" aria-hidden="true" />
