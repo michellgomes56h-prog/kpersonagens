@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useRef } from "react";
-import { ChevronLeft, ChevronRight, MessageCircle } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ArrowRight, ChevronLeft, ChevronRight, MessageCircle } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import type { Personagem } from "@/data/personagens";
@@ -18,8 +18,35 @@ const CARDS = [
   { moldura: "bg-amarelo", fundo: "bg-amarelo-claro", botao: "text-foreground", giro: "-rotate-1" },
 ] as const;
 
-export function CarrosselPersonagens({ itens }: { itens: Item[] }) {
+type Filtro = "todos" | "individuais" | "coletivos";
+
+export function CarrosselPersonagens({ itens: todos }: { itens: Item[] }) {
   const trilho = useRef<HTMLUListElement>(null);
+  const [filtro, setFiltro] = useState<Filtro>("todos");
+  const [podeVoltar, setPodeVoltar] = useState(false);
+  const [podeAvancar, setPodeAvancar] = useState(true);
+
+  const individuais = todos.filter((p) => !p.grupo);
+  const coletivos = todos.filter((p) => p.grupo);
+  const itens = filtro === "individuais" ? individuais : filtro === "coletivos" ? coletivos : todos;
+
+  const FILTROS: { id: Filtro; rotulo: string; total: number }[] = [
+    { id: "todos", rotulo: "Todos", total: todos.length },
+    { id: "individuais", rotulo: "Individuais", total: individuais.length },
+    { id: "coletivos", rotulo: "Coletivos", total: coletivos.length },
+  ];
+
+  const atualizarSetas = useCallback(() => {
+    const el = trilho.current;
+    if (!el) return;
+    setPodeVoltar(el.scrollLeft > 8);
+    setPodeAvancar(el.scrollLeft + el.clientWidth < el.scrollWidth - 8);
+  }, []);
+
+  useEffect(() => {
+    trilho.current?.scrollTo({ left: 0, behavior: "auto" });
+    atualizarSetas();
+  }, [filtro, atualizarSetas]);
 
   function rolar(direcao: 1 | -1) {
     const el = trilho.current;
@@ -41,16 +68,42 @@ export function CarrosselPersonagens({ itens }: { itens: Item[] }) {
   }
 
   return (
-    <div className="relative mt-8 sm:mt-12">
+    <div className="relative mt-6 sm:mt-8">
+      <div className="relative mx-auto max-w-6xl px-5">
+        <p className="flex items-center gap-2 font-display text-lg font-semibold text-foreground sm:text-xl">
+          Deslize para o lado e escolha o seu
+          <ArrowRight className="empurra size-6 shrink-0 text-vermelho" aria-hidden="true" />
+        </p>
+        <div role="group" aria-label="Filtrar personagens" className="mt-4 flex flex-wrap gap-2">
+          {FILTROS.map((f) => (
+            <button
+              key={f.id}
+              type="button"
+              aria-pressed={filtro === f.id}
+              onClick={() => setFiltro(f.id)}
+              className={cn(
+                "rounded-full border-2 px-4 py-2 text-sm font-bold transition-colors",
+                filtro === f.id
+                  ? "border-primary bg-primary text-white"
+                  : "border-primary bg-white text-primary hover:bg-azul-claro",
+              )}
+            >
+              {f.rotulo} <span className="opacity-70">({f.total})</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
       <ul
         ref={trilho}
+        onScroll={atualizarSetas}
         aria-label="Lista de personagens, role para o lado"
         tabIndex={0}
-        className="revelar sem-barra flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-pl-[var(--borda)] px-[var(--borda)] py-5 [--borda:1.25rem] sm:gap-5 lg:[--borda:max(1.25rem,calc((100vw-72rem)/2+1.25rem))]"
+        className="sem-barra mt-2 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-pl-[var(--borda)] px-[var(--borda)] py-5 [--borda:1.25rem] sm:gap-5 lg:[--borda:max(1.25rem,calc((100vw-72rem)/2+1.25rem))]"
       >
         {itens.map((p, i) => (
           <li
-            key={p.arquivo}
+            key={`${filtro}-${p.arquivo}`}
             className="w-[42vw] shrink-0 snap-start sm:w-56 lg:w-60"
           >
             <figure
@@ -101,24 +154,27 @@ export function CarrosselPersonagens({ itens }: { itens: Item[] }) {
         <li aria-hidden="true" className="w-1 shrink-0 sm:hidden" />
       </ul>
 
-      <div className="mx-auto mt-6 hidden max-w-6xl items-center justify-end gap-3 px-5 sm:flex">
+      {/* Setas sobre a lista: sempre visíveis, inclusive no celular */}
+      {podeVoltar && (
         <button
           type="button"
           onClick={() => rolar(-1)}
           aria-label="Personagens anteriores"
-          className="grid size-11 place-items-center rounded-full border-2 border-primary text-primary transition-colors hover:bg-azul-claro"
+          className="absolute left-2 top-[58%] z-10 grid size-11 -translate-y-1/2 place-items-center rounded-full border-2 border-white bg-primary text-white shadow-lg transition-transform active:scale-90 sm:left-4 sm:size-12"
         >
-          <ChevronLeft className="size-5" aria-hidden="true" />
+          <ChevronLeft className="size-6" aria-hidden="true" />
         </button>
+      )}
+      {podeAvancar && (
         <button
           type="button"
           onClick={() => rolar(1)}
           aria-label="Próximos personagens"
-          className="grid size-11 place-items-center rounded-full bg-vermelho text-white transition-colors hover:bg-vermelho/90"
+          className="pulso absolute right-2 top-[58%] z-10 grid size-11 -translate-y-1/2 place-items-center rounded-full border-2 border-white bg-vermelho text-white shadow-lg transition-transform active:scale-90 sm:right-4 sm:size-12"
         >
-          <ChevronRight className="size-5" aria-hidden="true" />
+          <ChevronRight className="size-6" aria-hidden="true" />
         </button>
-      </div>
+      )}
     </div>
   );
 }

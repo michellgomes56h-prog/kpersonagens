@@ -1,6 +1,8 @@
 import type { CSSProperties } from "react";
 
 import { Confete } from "@/components/site/confete";
+import { ArrowDown } from "lucide-react";
+
 import { ShinyButton } from "@/components/ui/shiny-button";
 import { MENSAGEM_ORCAMENTO, whatsappUrl } from "@/lib/whatsapp";
 
@@ -42,6 +44,13 @@ export function Hero() {
               accentSoftColor="#FFF4CC"
             />
           </div>
+          <a
+            href="#personagens"
+            className="mt-5 inline-flex items-center gap-2 rounded-full border-2 border-white px-5 py-2.5 font-display text-base font-semibold text-white transition-colors hover:bg-white hover:text-primary"
+          >
+            Ver os personagens
+            <ArrowDown className="size-4" aria-hidden="true" />
+          </a>
         </div>
       </div>
     </section>

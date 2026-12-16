@@ -89,6 +89,15 @@
   }
 }
 
+/* Seta que "empurra" para o lado, indicando que a lista rola */
+@keyframes empurrar {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(8px); }
+}
+.empurra {
+  animation: empurrar 1.1s ease-in-out infinite;
+}
+
 /* Esconde a barra de rolagem do carrossel sem perder o scroll */
 .sem-barra {
   scrollbar-width: none;
@@ -256,6 +265,7 @@
   .entrada,
   .bolha,
   .pulso,
+  .empurra,
   .balanca:hover,
   .marca-texto,
   .revelar,
