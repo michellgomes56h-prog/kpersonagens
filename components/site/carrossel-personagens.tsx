@@ -7,6 +7,7 @@ import { ArrowRight, ChevronLeft, ChevronRight, MessageCircle } from "lucide-rea
 import { Button } from "@/components/ui/button";
 import type { Personagem } from "@/data/personagens";
 import { cn } from "@/lib/utils";
+import { slugDoPersonagem } from "@/lib/personagem";
 import { whatsappUrl } from "@/lib/whatsapp";
 
 type Item = Personagem & { disponivel: boolean };
@@ -75,10 +76,11 @@ export function CarrosselPersonagens({ itens: todos }: { itens: Item[] }) {
   }
 
   function quero(p: Item) {
-    // O WhatsApp não anexa arquivo por link: manda o endereço da foto, que aparece como prévia.
-    const foto = `${window.location.origin}/personagens/${encodeURI(p.arquivo)}`;
+    // O WhatsApp não aceita foto anexada por link. O endereço /p/<personagem> faz o WhatsApp
+    // montar um cartão com a foto do personagem dentro da conversa.
+    const link = `${window.location.origin}/p/${slugDoPersonagem(p.arquivo)}`;
     const texto = p.disponivel
-      ? `Oi, tudo bem? Vim pelo site e gostaria de informações sobre esse personagem:\n${foto}`
+      ? `Oi, tudo bem? Vim pelo site e quero esse personagem:\n${link}`
       : "Oi, tudo bem? Vim pelo site e gostaria de informações sobre esse personagem.";
     window.open(whatsappUrl(texto), "_blank", "noopener,noreferrer");
   }
