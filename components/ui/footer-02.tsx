@@ -79,7 +79,7 @@ const Footer02 = () => {
                 Kpersonagens
               </span>
               <p className="mt-1 max-w-xs text-base leading-relaxed">Festas e Eventos | Kpersonagens</p>
-              <p className="max-w-xs text-base leading-relaxed">Empresa desde 2022</p>
+              <p className="max-w-xs text-base leading-relaxed">Empresa há 9 anos</p>
             </div>
 
             <nav
