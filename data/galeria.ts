@@ -30,6 +30,8 @@ export const fotosRecreacao: FotoGaleria[] = [
   { arquivo: "chase-com-crianca.jpg", alt: "Chase abaixado conversando com uma criança pequena", largura: 900, altura: 1200 },
   { arquivo: "skye-com-menina.jpg", alt: "Skye sentada ao lado de uma menina sorrindo", largura: 900, altura: 1200 },
   { arquivo: "chase-skye-aniversariante.jpg", alt: "Chase e Skye com uma menina em frente ao bolo de aniversário", largura: 900, altura: 1200 },
+  { arquivo: "turma-de-mascotes-5.jpg", alt: "Personagens posando com um grupo grande de jovens em uma quadra", largura: 1280, altura: 581 },
+  { arquivo: "turma-de-mascotes-6.jpg", alt: "Personagens posando com adultos e uma criança em uma quadra", largura: 576, altura: 1280 },
 ];
 
 export const fotosShows: FotoGaleria[] = [
@@ -47,4 +49,13 @@ export const fotosShows: FotoGaleria[] = [
   { arquivo: "toy-story-show-1.jpg", alt: "Jessie, Buzz e Woody se apresentando em uma festa, com um animador ao microfone", largura: 900, altura: 1200 },
   { arquivo: "toy-story-festa-1.jpg", alt: "Buzz, Jessie e Woody em frente à decoração de uma festa, com duas crianças fantasiadas", largura: 900, altura: 1200 },
   { arquivo: "toy-story-festa-2.jpg", alt: "Buzz, Jessie e Woody em frente à decoração de uma festa", largura: 900, altura: 1200 },
+  { arquivo: "bailarina-flocos-de-neve-2.jpg", alt: "Bailarina com vestido branco e estrelas prateadas em um jardim, de braços abertos", largura: 720, altura: 1600 },
+  { arquivo: "bailarina-flocos-de-neve-3.jpg", alt: "Bailarina com vestido branco e estrelas prateadas sorrindo em frente a um portão", largura: 576, altura: 1280 },
+  { arquivo: "natal-elenco-1.jpg", alt: "Elenco de Natal com bailarina, soldadinho, personagens de doces, figuras espelhadas e duende", largura: 1280, altura: 576 },
+  { arquivo: "natal-elenco-2.jpg", alt: "Elenco de Natal posando em frente à Casa do Papai Noel, com árvores de Natal ao redor", largura: 1280, altura: 575 },
+  { arquivo: "papai-noel-e-doce-de-natal.jpg", alt: "Papai Noel sentado ao lado de um personagem de doce de Natal, em um cenário do Polo Norte", largura: 1280, altura: 575 },
+  { arquivo: "turma-de-mascotes-2.jpg", alt: "Turma de personagens com a equipe, posando juntos em frente a uma parede colorida", largura: 1280, altura: 576 },
+  { arquivo: "turma-de-mascotes-3.jpg", alt: "Quatro personagens posando em uma quadra, com um deles de braços para o alto", largura: 1280, altura: 579 },
+  { arquivo: "turma-de-mascotes-4.jpg", alt: "Personagens e pessoas posando juntos em um saguão", largura: 1280, altura: 576 },
+  { arquivo: "papai-noel-sentado.jpg", alt: "Papai Noel sentado em uma poltrona vermelha, entre árvores de Natal decoradas", largura: 576, altura: 1280 },
 ];

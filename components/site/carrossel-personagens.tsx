@@ -20,6 +20,22 @@ const CARDS = [
 
 type Filtro = "todos" | "individuais" | "coletivos";
 
+const proporcaoReal = (p: Item) => Boolean(p.largura && p.altura);
+const razao = (p: Item) => (p.largura as number) / (p.altura as number);
+// Largura do card conforme o formato da foto: deitada larga, quase quadrada média, em pé estreita
+const larguraCard = (p: Item) =>
+  !proporcaoReal(p) || razao(p) < 0.9
+    ? "w-[42vw] sm:w-56 lg:w-60"
+    : razao(p) < 1.45
+      ? "w-[66vw] sm:w-80 lg:w-[22rem]"
+      : "w-[86vw] sm:w-[26rem] lg:w-[30rem]";
+const tamanhoFoto = (p: Item) =>
+  !proporcaoReal(p) || razao(p) < 0.9
+    ? "(min-width: 1024px) 240px, (min-width: 640px) 224px, 42vw"
+    : razao(p) < 1.45
+      ? "(min-width: 1024px) 352px, (min-width: 640px) 320px, 66vw"
+      : "(min-width: 1024px) 480px, (min-width: 640px) 416px, 86vw";
+
 export function CarrosselPersonagens({ itens: todos }: { itens: Item[] }) {
   const trilho = useRef<HTMLUListElement>(null);
   const [filtro, setFiltro] = useState<Filtro>("todos");
@@ -99,12 +115,12 @@ export function CarrosselPersonagens({ itens: todos }: { itens: Item[] }) {
         onScroll={atualizarSetas}
         aria-label="Lista de personagens, role para o lado"
         tabIndex={0}
-        className="sem-barra mt-2 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-pl-[var(--borda)] px-[var(--borda)] py-5 [--borda:1.25rem] sm:gap-5 lg:[--borda:max(1.25rem,calc((100vw-72rem)/2+1.25rem))]"
+        className="sem-barra mt-2 flex items-center snap-x snap-mandatory gap-3 overflow-x-auto scroll-pl-[var(--borda)] px-[var(--borda)] py-5 [--borda:1.25rem] sm:gap-5 lg:[--borda:max(1.25rem,calc((100vw-72rem)/2+1.25rem))]"
       >
         {itens.map((p, i) => (
           <li
             key={`${filtro}-${p.arquivo}`}
-            className="w-[42vw] shrink-0 snap-start sm:w-56 lg:w-60"
+            className={cn("shrink-0 snap-start", larguraCard(p))}
           >
             <figure
               className={cn(
@@ -113,18 +129,30 @@ export function CarrosselPersonagens({ itens: todos }: { itens: Item[] }) {
                 CARDS[i % 3].giro,
               )}
             >
-              <div className={cn("relative aspect-[3/4] overflow-hidden rounded-2xl", CARDS[i % 3].fundo)}>
+              <div
+                style={proporcaoReal(p) ? { aspectRatio: `${p.largura} / ${p.altura}` } : undefined}
+                className={cn(
+                  "relative overflow-hidden rounded-2xl",
+                  !proporcaoReal(p) && "aspect-[3/4]",
+                  CARDS[i % 3].fundo,
+                )}
+              >
                 {p.disponivel ? (
                   <Image
                     src={`/personagens/${p.arquivo}`}
-                    alt={p.nome ?? "Foto de personagem"}
+                    alt={p.nome ?? p.alt ?? "Foto de personagem"}
                     fill
-                    sizes="(min-width: 1024px) 240px, (min-width: 640px) 224px, 42vw"
+                    sizes={tamanhoFoto(p)}
                     loading="lazy"
-                    style={p.grupo ? undefined : { objectPosition: p.posicao }}
+                    style={p.grupo || proporcaoReal(p) ? undefined : { objectPosition: p.posicao }}
                     className={cn(
                       "transition-transform duration-500",
-                      p.grupo ? "object-contain" : "object-cover group-hover:scale-105",
+                      // Foto com medidas reais: o quadro tem a mesma proporção, então nada é cortado
+                      proporcaoReal(p)
+                        ? "object-cover"
+                        : p.grupo
+                          ? "object-contain"
+                          : "object-cover group-hover:scale-105",
                     )}
                   />
                 ) : (

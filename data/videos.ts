@@ -97,4 +97,11 @@ export const videos: VideoSite[] = [
     largura: 478,
     altura: 850,
   },
+  {
+    arquivo: "evento-13.mp4",
+    capa: "evento-13.jpg",
+    descricao: "Vídeo: show de Natal no palco, com Mickey, Minnie e outros personagens e crianças na plateia",
+    largura: 848,
+    altura: 478,
+  },
 ];
