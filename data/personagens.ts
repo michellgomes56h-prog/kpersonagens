@@ -88,4 +88,9 @@ export const personagens: Personagem[] = [
   { nome: "Flash e Supergirl", arquivo: "flash-e-supergirl.jpg", grupo: true },
   { nome: "Coelha da Páscoa", arquivo: "coelha-da-pascoa.jpg", posicao: "50% 12%" },
   { nome: "Coelho da Páscoa", arquivo: "coelho-da-pascoa.jpg", posicao: "50% 12%" },
+  // Fotos enviadas depois (Patrulha Canina e Toy Story)
+  { nome: "Chase", arquivo: "chase.jpg", posicao: "50% 15%" },
+  { nome: "Skye", arquivo: "skye.jpg", posicao: "50% 15%" },
+  { nome: "Chase e Skye", arquivo: "chase-e-skye.jpg", grupo: true },
+  { nome: "Buzz, Jessie e Woody", arquivo: "toy-story-buzz-jessie-woody.jpg", grupo: true },
 ];
