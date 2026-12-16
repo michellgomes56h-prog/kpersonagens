@@ -1,4 +1,4 @@
-import { ExternalLink, MapPin } from "lucide-react";
+import { CalendarDays, Clock, ExternalLink, MapPin } from "lucide-react";
 
 import { Onda } from "@/components/site/onda";
 
@@ -28,6 +28,23 @@ export function Localizacao() {
           <MapPin className="mt-1 size-5 shrink-0 text-vermelho" aria-hidden="true" />
           <span>{ENDERECO}</span>
         </p>
+
+        <ul className="revelar mt-5 grid gap-3 sm:grid-cols-2" aria-label="Horário de atendimento">
+          <li className="flex items-start gap-3 rounded-2xl border-2 border-primary bg-azul-claro p-4">
+            <Clock className="mt-0.5 size-6 shrink-0 text-primary" aria-hidden="true" />
+            <p className="text-foreground">
+              <span className="block font-display text-lg font-semibold text-primary">Segunda a sexta</span>
+              Das 9h às 18h
+            </p>
+          </li>
+          <li className="flex items-start gap-3 rounded-2xl border-2 border-vermelho bg-vermelho-claro p-4">
+            <CalendarDays className="mt-0.5 size-6 shrink-0 text-vermelho" aria-hidden="true" />
+            <p className="text-foreground">
+              <span className="block font-display text-lg font-semibold text-vermelho">Sábado e domingo</span>
+              Plantão de eventos
+            </p>
+          </li>
+        </ul>
 
         <div className="revelar mt-6 overflow-hidden rounded-2xl border-4 border-vermelho bg-secondary shadow-[0_8px_0_0_var(--amarelo)]">
           <iframe

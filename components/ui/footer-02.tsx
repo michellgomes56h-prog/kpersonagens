@@ -51,9 +51,8 @@ const COLUMNS: readonly FooterColumn[] = [
   {
     title: 'Horário',
     items: [
-      { label: 'Seg e Qua: 09h–17h', icon: Clock },
-      { label: 'Ter, Qui e Sex: 09h–18h', icon: Clock },
-      { label: 'Sáb e Dom: fechado', icon: Clock },
+      { label: 'Segunda a sexta: 9h às 18h', icon: Clock },
+      { label: 'Sábado e domingo: plantão de eventos', icon: Clock },
     ],
   },
 ];
