@@ -9,6 +9,9 @@ export type VideoSite = {
   altura: number;
 };
 
+// Vídeos horizontais aparecem inteiros (sem corte) dentro da moldura vertical.
+export const ehHorizontal = (v: VideoSite) => v.largura > v.altura;
+
 export const videos: VideoSite[] = [
   {
     arquivo: "evento-1.mp4",
@@ -28,6 +31,34 @@ export const videos: VideoSite[] = [
     arquivo: "evento-3.mp4",
     capa: "evento-3.jpg",
     descricao: "Vídeo: convidados e personagens dançando em um evento",
+    largura: 576,
+    altura: 1024,
+  },
+  {
+    arquivo: "evento-4.mp4",
+    capa: "evento-4.jpg",
+    descricao: "Vídeo: coelho da Páscoa e animadora recebendo as crianças em um shopping",
+    largura: 480,
+    altura: 848,
+  },
+  {
+    arquivo: "evento-5.mp4",
+    capa: "evento-5.jpg",
+    descricao: "Vídeo: Hulk gigante em um evento",
+    largura: 576,
+    altura: 1024,
+  },
+  {
+    arquivo: "evento-6.mp4",
+    capa: "evento-6.jpg",
+    descricao: "Vídeo: Mickey, Minnie, Margarida e Pateta se apresentando em uma festa infantil",
+    largura: 850,
+    altura: 478,
+  },
+  {
+    arquivo: "evento-7.mp4",
+    capa: "evento-7.jpg",
+    descricao: "Vídeo: Mario, Yoshi e Luigi recebendo as crianças em uma festa",
     largura: 576,
     altura: 1024,
   },

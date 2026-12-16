@@ -1,7 +1,7 @@
 import { Confete } from "@/components/site/confete";
 import { Onda } from "@/components/site/onda";
 import { temas } from "@/components/site/temas";
-import { videos } from "@/data/videos";
+import { ehHorizontal, videos } from "@/data/videos";
 import { cn } from "@/lib/utils";
 
 const t = temas.vermelho;
@@ -21,7 +21,7 @@ export function Videos() {
 
         {/* Celular: 2 vídeos lado a lado e rolagem para o lado. Desktop: os 3 na mesma linha. */}
         <div className="revelar mt-8 sm:mt-12">
-          <ul className="sem-barra -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-pl-5 px-5 py-3 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-5 sm:overflow-visible sm:px-0">
+          <ul className="sem-barra -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-pl-5 px-5 py-3 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-5 lg:grid-cols-4 sm:overflow-visible sm:px-0">
             {videos.map((v) => (
               <li key={v.arquivo} className="w-[44vw] shrink-0 snap-start sm:w-auto">
                 <div className="aspect-[9/16] overflow-hidden rounded-3xl border-4 border-white bg-black shadow-[0_8px_0_0_rgb(0_0_0/0.18)]">
@@ -33,7 +33,7 @@ export function Videos() {
                     width={v.largura}
                     height={v.altura}
                     aria-label={v.descricao}
-                    className="h-full w-full object-cover"
+                    className={cn("h-full w-full", ehHorizontal(v) ? "object-contain" : "object-cover")}
                   >
                     <source src={`/videos/${v.arquivo}`} type="video/mp4" />
                     Seu navegador não consegue reproduzir este vídeo.
