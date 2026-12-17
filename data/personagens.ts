@@ -111,4 +111,9 @@ export const personagens: Personagem[] = [
   { nome: "Rubble", arquivo: "rubble.jpg", alt: "Rubble, da Patrulha Canina, de gorro de Natal", largura: 576, altura: 1280 },
   { nome: "Mascote Feijoada do Bem", arquivo: "mascote-feijoada-do-bem.jpg", alt: "Mascote Feijoada do Bem, um feijão com chapéu de cozinheiro e avental vermelho, posando com uma convidada", largura: 960, altura: 1280 },
   { arquivo: "duende-homem-aranha-e-palhaca.jpg", alt: "Duende de cartola verde, Homem-Aranha preto e uma palhaça de peruca laranja posando em uma quadra", grupo: true, largura: 960, altura: 1280 },
+  { nome: "Super-heróis", arquivo: "super-herois-turma.jpg", alt: "Turma de super-heróis: Hulk, Mulher-Aranha, Batgirl, Homem-Aranha, Capitão América, Mulher-Maravilha, Ladybug e Flash posando em frente a um painel de balões", grupo: true, largura: 1280, altura: 720 },
+  { arquivo: "luigi-minecraft-capitao-lol-sonic.jpg", alt: "Luigi, personagem de Minecraft, Capitão América, boneca LOL unicórnio e Sonic posando juntos em um evento ao ar livre", grupo: true, largura: 1280, altura: 720 },
+  { arquivo: "bumblebee-transformers.jpg", alt: "Bumblebee em uma sala de brinquedos, de punho erguido e olhos acesos", largura: 721, altura: 1280 },
+  { arquivo: "coelha-rosa-de-pelucia.jpg", alt: "Coelha de vestido de pelúcia rosa, orelhas brancas e peruca rosa em um jardim", largura: 720, altura: 1280 },
+  { arquivo: "catboy-e-tubarao-amarelo.jpg", alt: "Catboy e um tubarão amarelo de lenço de bolinhas posando em frente a um painel verde", grupo: true, largura: 899, altura: 1599 },
 ];
