@@ -181,4 +181,32 @@ export const videos: VideoSite[] = [
     largura: 478,
     altura: 850,
   },
+  {
+    arquivo: "evento-25.mp4",
+    capa: "evento-25.jpg",
+    descricao: "Vídeo: brincadeira de arremesso em uma área de recreação, com um participante jogando",
+    largura: 478,
+    altura: 850,
+  },
+  {
+    arquivo: "evento-26.mp4",
+    capa: "evento-26.jpg",
+    descricao: "Vídeo: Mônica e Cebolinha animando uma festa infantil com as crianças",
+    largura: 480,
+    altura: 848,
+  },
+  {
+    arquivo: "evento-27.mp4",
+    capa: "evento-27.jpg",
+    descricao: "Vídeo: apresentação completa de Mônica e Cebolinha em uma festa infantil",
+    largura: 480,
+    altura: 848,
+  },
+  {
+    arquivo: "evento-28.mp4",
+    capa: "evento-28.jpg",
+    descricao: "Vídeo: crianças brincando de roda em um gramado, com a equipe de recreação",
+    largura: 848,
+    altura: 426,
+  },
 ];
