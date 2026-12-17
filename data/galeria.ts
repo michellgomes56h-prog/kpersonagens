@@ -86,4 +86,12 @@ export const fotosShows: FotoGaleria[] = [
   { arquivo: "wandinha-e-enid-guarda-chuva.jpg", alt: "Wandinha e Enid com guarda-chuvas na chuva", largura: 853, altura: 1280 },
   { arquivo: "wandinha-na-chuva.jpg", alt: "Wandinha com guarda-chuva preto na chuva", largura: 853, altura: 1280 },
   { arquivo: "coelha-da-pascoa-com-recreadora.jpg", alt: "Coelha da Páscoa ao lado de uma recreadora de vestido rosa e azul", largura: 719, altura: 1280 },
+  { arquivo: "feijoada-do-bem-1.jpg", alt: "Mascote Feijoada do Bem abraçado por uma menina em um evento", largura: 960, altura: 1280 },
+  { arquivo: "feijoada-do-bem-2.jpg", alt: "Mascote Feijoada do Bem posando com uma convidada em um evento", largura: 960, altura: 1280 },
+  { arquivo: "feijoada-do-bem-3.jpg", alt: "Mascote Feijoada do Bem em frente ao palco de um evento", largura: 960, altura: 1280 },
+  { arquivo: "feijoada-do-bem-4.jpg", alt: "Mascote Feijoada do Bem posando com quatro convidadas em um evento", largura: 960, altura: 1280 },
+  { arquivo: "feijoada-do-bem-5.jpg", alt: "Mascote Feijoada do Bem sorrindo com quatro convidadas", largura: 960, altura: 1280 },
+  { arquivo: "feijoada-do-bem-6.jpg", alt: "Mascote Feijoada do Bem com um grupo de homens de camiseta branca e calça vermelha", largura: 960, altura: 1280 },
+  { arquivo: "feijoada-do-bem-7.jpg", alt: "Mascote Feijoada do Bem posando com um convidado de boné", largura: 960, altura: 1280 },
+  { arquivo: "feijoada-do-bem-8.jpg", alt: "Mascote Feijoada do Bem com quatro convidados em um evento", largura: 1280, altura: 960 },
 ];

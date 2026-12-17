@@ -109,4 +109,5 @@ export const personagens: Personagem[] = [
   { arquivo: "natal-casa-do-papai-noel.jpg", alt: "Elenco de Natal: bailarina, soldadinho, personagens de doces, figuras espelhadas e duende, em frente à Casa do Papai Noel", largura: 1280, altura: 575, grupo: true },
   { arquivo: "turma-de-mascotes.jpg", alt: "Turma de personagens com a equipe, posando juntos em frente a uma parede colorida", largura: 1280, altura: 576, grupo: true },
   { nome: "Rubble", arquivo: "rubble.jpg", alt: "Rubble, da Patrulha Canina, de gorro de Natal", largura: 576, altura: 1280 },
+  { nome: "Mascote Feijoada do Bem", arquivo: "mascote-feijoada-do-bem.jpg", alt: "Mascote Feijoada do Bem, um feijão com chapéu de cozinheiro e avental vermelho, posando com uma convidada", largura: 960, altura: 1280 },
 ];
