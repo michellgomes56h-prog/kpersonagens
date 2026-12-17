@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { ReactNode } from "react";
 
 import { Confete } from "@/components/site/confete";
 import { Onda } from "@/components/site/onda";
@@ -16,9 +17,11 @@ type GaleriaProps = {
   confete?: string[];
   /** Colunas no desktop (padrão 4); use 3 quando houver poucas fotos */
   colunasDesktop?: 3 | 4;
+  /** Conteúdo extra logo abaixo do título (ex.: atalhos para as temáticas) */
+  topo?: ReactNode;
 };
 
-export function Galeria({ id, titulo, fotos, tema = "branco", confete, colunasDesktop = 4 }: GaleriaProps) {
+export function Galeria({ id, titulo, fotos, tema = "branco", confete, colunasDesktop = 4, topo }: GaleriaProps) {
   const t = temas[tema];
   return (
     <section
@@ -35,6 +38,7 @@ export function Galeria({ id, titulo, fotos, tema = "branco", confete, colunasDe
         >
           {titulo}
         </h2>
+        {topo}
 
         {/* Mosaico: cada foto aparece inteira, na proporção original, como um adesivo */}
         <ul

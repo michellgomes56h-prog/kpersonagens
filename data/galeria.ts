@@ -150,3 +150,52 @@ export const fotosShows: FotoGaleria[] = [
   { arquivo: "coelhinhas-e-recreadora-trio.jpg", alt: "Recreadora de macacão colorido entre duas coelhinhas de vestidos doces em um cercadinho", largura: 1200, altura: 1600 },
   { arquivo: "stitch-e-angel-danca-com-criancas.jpg", alt: "Stitch e Angel dançando com uma recreadora ao microfone e as crianças fazendo coração com as mãos", largura: 1600, altura: 900 },
 ];
+
+/* ---------- Separação por temática ---------- */
+
+export type CategoriaId =
+  | "ferias"
+  | "aniversarios"
+  | "carnaval"
+  | "pascoa"
+  | "dia-da-familia"
+  | "festa-junina"
+  | "dia-das-criancas"
+  | "natal";
+
+/** Ordem de exibição no site. Blocos sem fotos não aparecem. */
+export const categorias: { id: CategoriaId; titulo: string; curto: string }[] = [
+  { id: "ferias", titulo: "Férias", curto: "Férias" },
+  { id: "aniversarios", titulo: "Atividades recreativas em aniversários e eventos", curto: "Aniversários e eventos" },
+  { id: "carnaval", titulo: "Carnaval", curto: "Carnaval" },
+  { id: "pascoa", titulo: "Páscoa", curto: "Páscoa" },
+  { id: "dia-da-familia", titulo: "Dia da Família", curto: "Dia da Família" },
+  { id: "festa-junina", titulo: "Festa Junina", curto: "Festa Junina" },
+  { id: "dia-das-criancas", titulo: "Dia das Crianças", curto: "Dia das Crianças" },
+  { id: "natal", titulo: "Natal", curto: "Natal" },
+];
+
+/**
+ * Descobre a temática pelo nome do arquivo. Fotos novas entram sozinhas no bloco
+ * certo se o nome começar com o prefixo (ex.: festa-junina-1.jpg, carnaval-2.jpg).
+ * O que não tiver temática definida fica em "Atividades recreativas em aniversários e eventos".
+ */
+const regras: [RegExp, CategoriaId][] = [
+  [/^(ferias|ferias-)/, "ferias"],
+  [/^carnaval/, "carnaval"],
+  [/(pascoa|coelh)/, "pascoa"],
+  [/^(dia-da-familia|familia)/, "dia-da-familia"],
+  [/^(festa-junina|junina|sao-joao)/, "festa-junina"],
+  [/(dia-das-criancas|fada-algodao-doce-e-palhaco)/, "dia-das-criancas"],
+  [/^(natal|papai-noel)/, "natal"],
+];
+
+export function categoriaDaFoto(arquivo: string): CategoriaId {
+  return regras.find(([re]) => re.test(arquivo))?.[1] ?? "aniversarios";
+}
+
+export const todasAsFotos: FotoGaleria[] = [...fotosRecreacao, ...fotosShows];
+
+export const blocosDaGaleria = categorias
+  .map((c) => ({ ...c, fotos: todasAsFotos.filter((f) => categoriaDaFoto(f.arquivo) === c.id) }))
+  .filter((b) => b.fotos.length > 0);
