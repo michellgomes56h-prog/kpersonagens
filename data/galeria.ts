@@ -32,6 +32,18 @@ export const fotosRecreacao: FotoGaleria[] = [
   { arquivo: "chase-skye-aniversariante.jpg", alt: "Chase e Skye com uma menina em frente ao bolo de aniversário", largura: 900, altura: 1200 },
   { arquivo: "turma-de-mascotes-5.jpg", alt: "Personagens posando com um grupo grande de jovens em uma quadra", largura: 1280, altura: 581 },
   { arquivo: "turma-de-mascotes-6.jpg", alt: "Personagens posando com adultos e uma criança em uma quadra", largura: 576, altura: 1280 },
+  { arquivo: "oficina-ecobag-1.jpg", alt: "Crianças e adultos decorando ecobags com adesivos e canetas em uma mesa de oficina", largura: 1204, altura: 1600 },
+  { arquivo: "cabelo-maluco-sorvete.jpg", alt: "Menina com penteado de cabelo maluco de casquinha de sorvete, brincando com slime", largura: 1200, altura: 1600 },
+  { arquivo: "cabelo-maluco-balanco.jpg", alt: "Menina com penteado de cabelo maluco com um balanço de brinquedo, mexendo no slime", largura: 1200, altura: 1600 },
+  { arquivo: "cabelo-maluco-varal.jpg", alt: "Menina com penteado de cabelo maluco com um varal de roupinhas, mexendo no slime", largura: 1200, altura: 1600 },
+  { arquivo: "corrida-do-saco.jpg", alt: "Duas meninas disputando a corrida do saco em um jardim", largura: 900, altura: 1600 },
+  { arquivo: "batalha-nerf-1.jpg", alt: "Batalha Nerf em uma quadra, com barreiras de camuflagem e crianças ao fundo", largura: 900, altura: 1600 },
+  { arquivo: "gincana-quadra-1.jpg", alt: "Crianças em uma gincana em uma quadra, com uma recreadora ao fundo", largura: 720, altura: 1280 },
+  { arquivo: "gincana-quadra-2.jpg", alt: "Recreadores e crianças brincando em uma quadra", largura: 720, altura: 1280 },
+  { arquivo: "gincana-quadra-3.jpg", alt: "Crianças em fila durante uma gincana, com a recreadora ao lado", largura: 720, altura: 1280 },
+  { arquivo: "oficina-de-mascaras.jpg", alt: "Recreadoras ajudando uma criança a decorar máscaras em uma oficina", largura: 900, altura: 1600 },
+  { arquivo: "recreadoras-baloes-paraquedas.jpg", alt: "Recreadoras preparando esculturas de balões ao lado de um paraquedas colorido", largura: 640, altura: 1280 },
+  { arquivo: "espaco-kids-montado.jpg", alt: "Espaço Kids montado com cercadinho colorido, mesinhas, banquinhos e piscina de bolinhas", largura: 1600, altura: 1066 },
 ];
 
 export const fotosShows: FotoGaleria[] = [
@@ -94,4 +106,11 @@ export const fotosShows: FotoGaleria[] = [
   { arquivo: "feijoada-do-bem-6.jpg", alt: "Mascote Feijoada do Bem com um grupo de homens de camiseta branca e calça vermelha", largura: 960, altura: 1280 },
   { arquivo: "feijoada-do-bem-7.jpg", alt: "Mascote Feijoada do Bem posando com um convidado de boné", largura: 960, altura: 1280 },
   { arquivo: "feijoada-do-bem-8.jpg", alt: "Mascote Feijoada do Bem com quatro convidados em um evento", largura: 1280, altura: 960 },
+  { arquivo: "deadpool-e-wolverine-festa.jpg", alt: "Deadpool acenando ao lado do Wolverine em uma festa com balões", largura: 700, altura: 1096 },
+  { arquivo: "deadpool-de-perfil.jpg", alt: "Deadpool de perfil, em pose de luta, em uma festa", largura: 694, altura: 1138 },
+  { arquivo: "deadpool-de-pe.jpg", alt: "Deadpool de pé, com as espadas nas costas, em uma festa", largura: 602, altura: 1149 },
+  { arquivo: "wolverine-festa-lego.jpg", alt: "Wolverine em frente à mesa de doces de uma festa de Lego", largura: 720, altura: 1087 },
+  { arquivo: "elsa-ana-olaf-festa-3.jpg", alt: "Elsa, Olaf e Ana posando em frente à decoração de uma festa Frozen", largura: 1280, altura: 720 },
+  { arquivo: "mickey-minnie-confeiteiros-festa.jpg", alt: "Minnie e Mickey de confeiteiros em frente à decoração rosa de uma festa", largura: 333, altura: 330 },
+  { arquivo: "patrulha-canina-e-recreadora.jpg", alt: "Chase, Marshall, Skye e Rubble com uma recreadora de braços abertos", largura: 1280, altura: 720 },
 ];
