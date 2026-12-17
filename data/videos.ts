@@ -139,4 +139,11 @@ export const videos: VideoSite[] = [
     largura: 576,
     altura: 1024,
   },
+  {
+    arquivo: "evento-19.mp4",
+    capa: "evento-19.jpg",
+    descricao: "Vídeo: Ariel, a pequena sereia, animando uma festa com os convidados",
+    largura: 478,
+    altura: 850,
+  },
 ];
