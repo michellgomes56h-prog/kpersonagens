@@ -105,8 +105,6 @@ export const fotosShows: FotoGaleria[] = [
   { arquivo: "rocky-e-rubble.jpg", alt: "Rocky e Rubble da Patrulha Canina posando de braços abertos", largura: 1043, altura: 1280 },
   { arquivo: "rubble-com-recreadora.jpg", alt: "Rubble da Patrulha Canina com uma recreadora em um espaço de brinquedos", largura: 1280, altura: 1184 },
   { arquivo: "turma-mickey-e-chapeuzinho.jpg", alt: "Turma do Mickey e Chapeuzinho Vermelho posando em frente a um prédio", largura: 1280, altura: 718 },
-  { arquivo: "wandinha-e-enid-guarda-chuva.jpg", alt: "Wandinha e Enid com guarda-chuvas na chuva", largura: 853, altura: 1280 },
-  { arquivo: "wandinha-na-chuva.jpg", alt: "Wandinha com guarda-chuva preto na chuva", largura: 853, altura: 1280 },
   { arquivo: "coelha-da-pascoa-com-recreadora.jpg", alt: "Coelha da Páscoa ao lado de uma recreadora de vestido rosa e azul", largura: 719, altura: 1280 },
   { arquivo: "feijoada-do-bem-1.jpg", alt: "Mascote Feijoada do Bem abraçado por uma menina em um evento", largura: 960, altura: 1280 },
   { arquivo: "feijoada-do-bem-2.jpg", alt: "Mascote Feijoada do Bem posando com uma convidada em um evento", largura: 960, altura: 1280 },

@@ -87,7 +87,6 @@ export const personagens: Personagem[] = [
   { nome: "Mickey e Minnie (safári)", arquivo: "mickey-e-minnie-safari.jpg", grupo: true, largura: 1000, altura: 988 },
   { nome: "Patrulha Canina (grupo)", arquivo: "patrulha-canina-grupo.jpg", grupo: true, largura: 1000, altura: 902 },
   { nome: "Turma do Mickey (festa)", arquivo: "turma-do-mickey-festa.jpg", grupo: true, largura: 927, altura: 1000 },
-  { nome: "Wandinha e Enid", arquivo: "wandinha-e-enid.jpg", grupo: true, largura: 666, altura: 1000 },
   { nome: "Festa Chapeuzinho Vermelho", arquivo: "festa-chapeuzinho-vermelho.jpg", grupo: true, largura: 1000, altura: 795 },
   { nome: "Galinha Pintadinha", arquivo: "galinha-pintadinha.jpg", grupo: true, largura: 749, altura: 1000 },
   { nome: "Doutora Brinquedos", arquivo: "doutora-brinquedos.jpg", grupo: true, largura: 560, altura: 1000 },
