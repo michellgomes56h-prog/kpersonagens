@@ -494,13 +494,15 @@ export const videos: VideoSite[] = [
     descricao: "Vídeo: Duas pessoas brincando em um gramado ao lado de uma fogueira",
     largura: 288,
     altura: 640,
+    tema: "festa-junina",
   },
   {
     arquivo: "evento-68.mp4",
     capa: "evento-68.jpg",
-    descricao: "Vídeo: Crianças e um personagem brincando em um terreno de areia",
+    descricao: "Vídeo: personagem e convidados dançando em pares sob bandeirinhas de festa junina",
     largura: 640,
     altura: 288,
+    tema: "festa-junina",
   },
   {
     arquivo: "evento-69.mp4",
@@ -508,5 +510,6 @@ export const videos: VideoSite[] = [
     descricao: "Vídeo: dançarinas fantasiadas de K-pop dançando juntas em uma varanda",
     largura: 1024,
     altura: 580,
+    tema: "kpop",
   },
 ];

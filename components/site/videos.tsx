@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 
 const t = temas.vermelho;
 
-const VISIVEIS = 8;
+const VISIVEIS = 12;
 
 const tituloDoBloco: Partial<Record<CategoriaId, string>> = {
   aniversarios: "Animação e recreação",
@@ -115,7 +115,7 @@ export function Videos() {
               {resto.length > 0 && (
                 <details className="group mt-6">
                   <summary className="mx-auto w-fit cursor-pointer list-none rounded-full bg-amarelo px-6 py-3 font-display text-base font-bold text-primary shadow-[0_5px_0_0_rgb(0_0_0/0.2)] transition-transform hover:-translate-y-0.5 [&::-webkit-details-marker]:hidden">
-                    <span className="group-open:hidden">Ver mais {resto.length} vídeos</span>
+                    <span className="group-open:hidden">Ver mais {resto.length} vídeos de {b.titulo.toLowerCase()}</span>
                     <span className="hidden group-open:inline">Mostrar menos</span>
                   </summary>
                   <div className="mt-6">

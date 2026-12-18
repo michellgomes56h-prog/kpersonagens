@@ -160,7 +160,8 @@ export type CategoriaId =
   | "dia-da-familia"
   | "festa-junina"
   | "dia-das-criancas"
-  | "natal";
+  | "natal"
+  | "kpop";
 
 /** Ordem de exibição no site. Blocos sem fotos não aparecem. */
 export const categorias: { id: CategoriaId; titulo: string; curto: string }[] = [
@@ -172,6 +173,7 @@ export const categorias: { id: CategoriaId; titulo: string; curto: string }[] = 
   { id: "festa-junina", titulo: "Festa Junina", curto: "Festa Junina" },
   { id: "dia-das-criancas", titulo: "Dia das Crianças", curto: "Dia das Crianças" },
   { id: "natal", titulo: "Natal", curto: "Natal" },
+  { id: "kpop", titulo: "K-pop", curto: "K-pop" },
 ];
 
 /**
