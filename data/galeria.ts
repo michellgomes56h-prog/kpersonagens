@@ -147,6 +147,7 @@ export const fotosShows: FotoGaleria[] = [
   { arquivo: "coelho-da-pascoa-e-recreadoras.jpg", alt: "Coelho da Páscoa de colete dourado entre uma recreadora de macacão colorido e uma coelhinha de vestido floral", largura: 720, altura: 1280 },
   { arquivo: "coelhinhas-e-recreadora-trio.jpg", alt: "Recreadora de macacão colorido entre duas coelhinhas de vestidos doces em um cercadinho", largura: 1200, altura: 1600 },
   { arquivo: "stitch-e-angel-danca-com-criancas.jpg", alt: "Stitch e Angel dançando com uma recreadora ao microfone e as crianças fazendo coração com as mãos", largura: 1600, altura: 900 },
+  { arquivo: "enid-guarda-chuva-colorido.jpg", alt: "Enid de uniforme azul listrado sob um guarda-chuva colorido na chuva", largura: 600, altura: 1600 },
 ];
 
 /* ---------- Separação por temática ---------- */

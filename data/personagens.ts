@@ -115,4 +115,5 @@ export const personagens: Personagem[] = [
   { arquivo: "bumblebee-transformers.jpg", alt: "Bumblebee em uma sala de brinquedos, de punho erguido e olhos acesos", largura: 721, altura: 1280 },
   { arquivo: "coelha-rosa-de-pelucia.jpg", alt: "Coelha de vestido de pelúcia rosa, orelhas brancas e peruca rosa em um jardim", largura: 720, altura: 1280 },
   { arquivo: "catboy-e-tubarao-amarelo.jpg", alt: "Catboy e um tubarão amarelo de lenço de bolinhas posando em frente a um painel verde", grupo: true, largura: 899, altura: 1599 },
+  { nome: "Enid", arquivo: "enid.jpg", alt: "Enid de uniforme azul listrado e peruca loira com mechas coloridas, de braços cruzados", largura: 462, altura: 1400 },
 ];
