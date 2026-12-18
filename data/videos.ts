@@ -502,4 +502,11 @@ export const videos: VideoSite[] = [
     largura: 640,
     altura: 288,
   },
+  {
+    arquivo: "evento-69.mp4",
+    capa: "evento-69.jpg",
+    descricao: "Vídeo: dançarinas fantasiadas de K-pop dançando juntas em uma varanda",
+    largura: 1024,
+    altura: 576,
+  },
 ];
