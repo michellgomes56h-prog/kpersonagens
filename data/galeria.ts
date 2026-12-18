@@ -91,6 +91,7 @@ export const fotosShows: FotoGaleria[] = [
   { arquivo: "fada-algodao-doce-e-palhaco-5.jpg", alt: "Fada algodão-doce e palhaço em frente a uma decoração de balões coloridos", largura: 720, altura: 1280 },
   { arquivo: "fada-algodao-doce-e-palhaco-6.jpg", alt: "Fada algodão-doce e palhaço de braços abertos em frente a balões coloridos", largura: 1280, altura: 720 },
   { arquivo: "ariel.jpg", alt: "Ariel, a pequena sereia, posando de pé", largura: 720, altura: 1280 },
+  { arquivo: "enid-guarda-chuva-colorido.jpg", alt: "Enid de uniforme azul listrado sob um guarda-chuva colorido na chuva", largura: 600, altura: 1600 },
   { arquivo: "princesa-rosa.jpg", alt: "Princesa com vestido rosa e coroa posando com as mãos no rosto", largura: 720, altura: 1280 },
   { arquivo: "princesa-e-personagem-dourado.jpg", alt: "Princesa de vestido branco ao lado de um personagem espelhado dourado", largura: 576, altura: 1280 },
   { arquivo: "fera-e-personagem-espelhado.jpg", alt: "A Fera ao lado de um personagem espelhado dourado e preto", largura: 960, altura: 1280 },
@@ -147,7 +148,6 @@ export const fotosShows: FotoGaleria[] = [
   { arquivo: "coelho-da-pascoa-e-recreadoras.jpg", alt: "Coelho da Páscoa de colete dourado entre uma recreadora de macacão colorido e uma coelhinha de vestido floral", largura: 720, altura: 1280 },
   { arquivo: "coelhinhas-e-recreadora-trio.jpg", alt: "Recreadora de macacão colorido entre duas coelhinhas de vestidos doces em um cercadinho", largura: 1200, altura: 1600 },
   { arquivo: "stitch-e-angel-danca-com-criancas.jpg", alt: "Stitch e Angel dançando com uma recreadora ao microfone e as crianças fazendo coração com as mãos", largura: 1600, altura: 900 },
-  { arquivo: "enid-guarda-chuva-colorido.jpg", alt: "Enid de uniforme azul listrado sob um guarda-chuva colorido na chuva", largura: 600, altura: 1600 },
 ];
 
 /* ---------- Separação por temática ---------- */

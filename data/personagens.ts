@@ -63,6 +63,7 @@ export const personagens: Personagem[] = [
   { arquivo: "sonic-monica-woody-homem-aranha.jpg", grupo: true, largura: 450, altura: 1000 },
   { nome: "Turma de personagens", arquivo: "turma-de-personagens.jpg", grupo: true, largura: 1000, altura: 563 },
   { nome: "Ariel", arquivo: "ariel.jpg", posicao: "50% 0%", largura: 562, altura: 1000 },
+  { nome: "Enid", arquivo: "enid.jpg", alt: "Enid de uniforme azul listrado e peruca loira com mechas coloridas, de braços cruzados", largura: 462, altura: 1400 },
   { nome: "Moana", arquivo: "moana.jpg", posicao: "50% 10%", largura: 562, altura: 1000 },
   { arquivo: "mirabel.jpg", posicao: "50% 5%", largura: 562, altura: 1000 },
   { nome: "Bela e a Fera", arquivo: "bela-e-fera.jpg", grupo: true, largura: 450, altura: 1000 },
@@ -115,5 +116,4 @@ export const personagens: Personagem[] = [
   { arquivo: "bumblebee-transformers.jpg", alt: "Bumblebee em uma sala de brinquedos, de punho erguido e olhos acesos", largura: 721, altura: 1280 },
   { arquivo: "coelha-rosa-de-pelucia.jpg", alt: "Coelha de vestido de pelúcia rosa, orelhas brancas e peruca rosa em um jardim", largura: 720, altura: 1280 },
   { arquivo: "catboy-e-tubarao-amarelo.jpg", alt: "Catboy e um tubarão amarelo de lenço de bolinhas posando em frente a um painel verde", grupo: true, largura: 899, altura: 1599 },
-  { nome: "Enid", arquivo: "enid.jpg", alt: "Enid de uniforme azul listrado e peruca loira com mechas coloridas, de braços cruzados", largura: 462, altura: 1400 },
 ];
